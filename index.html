@@ -1,1728 +1,411 @@
-<!doctype html>
-<html lang="es">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Marcos Guerrero · Data Analyst</title>
-<meta name="description" content="Técnico de ensayo eléctrico orientándome al análisis de datos. Proyectos con Python, SQL y Power BI.">
-<!-- Icono de la pestaña: dibujado aquí mismo en SVG, sin archivo aparte -->
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b50c4'/%3E%3Cpath d='M6 24 12 16.5 17.5 20 26 8.5' fill='none' stroke='%23ffffff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='26' cy='8.5' r='3' fill='%23ffffff'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
-<style>
-/* Layout: hoja de ensayo sobre retícula técnica.
-   Barra fija arriba, cabecera a dos columnas, rail de etiquetas a la izquierda. */
-:root{
-  --bg:#f4f6f9;
-  --bg0:rgba(244,246,249,0);           /* el mismo fondo, pero transparente */
-  --surface:#ffffff;
-  --fg:#14181e;
-  --muted:#5b646f;
-  --line:#d8dde4;
-  --line-soft:#e7eaef;
-  --accent:#0b50c4;
-  --on-accent:#ffffff;
-  --signal:#b4531a;
-  --grid:rgba(11,80,196,.11);          /* rayado diagonal, teñido de azul */
-  --bar:rgba(244,246,249,.88);         /* fondo translúcido de la barra fija */
-  --veil:rgba(10,14,20,.86);           /* fondo del visor de imágenes */
-  --glow:rgba(11,80,196,.16);          /* resplandor al pasar el ratón */
-  --tinte:rgba(11,80,196,.07);         /* azul diluido para fondos suaves */
-  --hero-1:#0a2a63;                    /* banda de la cabecera */
-  --hero-2:#0e58cf;
-  --hero-fg:#ffffff;
-  --hero-muted:rgba(255,255,255,.74);
-  --hero-accent:#a9c8ff;
-
-  --font-display:'Archivo','Helvetica Neue',Arial,sans-serif;
-  --font-body:'IBM Plex Sans','Segoe UI',system-ui,sans-serif;
-  --font-mono:'IBM Plex Mono','SFMono-Regular',Consolas,monospace;
-
-  color-scheme:light;
-}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    --bg:#11161e;
-    --bg0:rgba(17,22,30,0);
-    --surface:#1a212b;
-    --fg:#e9edf2;
-    --muted:#a3adba;
-    --line:#2d3743;
-    --line-soft:#232b35;
-    --accent:#7aa9ff;
-    --on-accent:#0c0f14;
-    --signal:#e9a06a;
-    --grid:rgba(122,169,255,.11);
-    --bar:rgba(17,22,30,.88);
-    --veil:rgba(2,4,6,.92);
-    --glow:rgba(122,169,255,.2);
-    --tinte:rgba(122,169,255,.085);
-    --hero-1:#061531;
-    --hero-2:#0d336f;
-    --hero-fg:#ffffff;
-    --hero-muted:rgba(255,255,255,.7);
-    --hero-accent:#9ec0ff;
-    color-scheme:dark;
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>showreel - Make Korean Motion Graphics Videos Easily</title>
+<meta name="description" content="showreel is a Claude Code skill that produces Korean motion-graphics videos end to end: brief, research, script, ElevenLabs narration, music, images, deterministic HTML render, mix and automated QA. Easy download guide for Windows users.">
+<meta name="keywords" content="showreel, claude code skill, korean motion graphics, elevenlabs, ffmpeg, playwright, video generation, agent skills, automated video, korean video maker">
+<meta name="author" content="badassX">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://github.com/badassX/showreel">
+<meta property="og:type" content="website">
+<meta property="og:title" content="showreel - Make Korean Motion Graphics Videos Easily">
+<meta property="og:description" content="A Claude Code skill that turns a simple brief into a finished Korean motion-graphics video - script, narration, music, images, render, mix and quality checks, all automated.">
+<meta property="og:url" content="https://github.com/badassX/showreel">
+<meta property="og:site_name" content="showreel">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="showreel - Make Korean Motion Graphics Videos Easily">
+<meta name="twitter:description" content="A Claude Code skill that produces Korean motion-graphics videos end to end. Download guide for Windows users.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "showreel",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Windows 10, Windows 11",
+  "description": "Claude Code skill that produces Korean motion-graphics videos end to end: brief, research, script, ElevenLabs narration, music, images, deterministic HTML render, mix and automated QA.",
+  "url": "https://github.com/badassX/showreel",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
   }
 }
-:root[data-theme="dark"]{
-  --bg:#11161e;
-  --bg0:rgba(17,22,30,0);
-  --surface:#1a212b;
-  --fg:#e9edf2;
-  --muted:#a3adba;
-  --line:#2d3743;
-  --line-soft:#232b35;
-  --accent:#7aa9ff;
-  --on-accent:#0c0f14;
-  --signal:#e9a06a;
-  --grid:rgba(122,169,255,.11);
-  --bar:rgba(17,22,30,.88);
-  --veil:rgba(2,4,6,.92);
-  --glow:rgba(122,169,255,.2);
-  --tinte:rgba(122,169,255,.085);
-  --hero-1:#061531;
-  --hero-2:#0d336f;
-  --hero-fg:#ffffff;
-  --hero-muted:rgba(255,255,255,.7);
-  --hero-accent:#9ec0ff;
-  color-scheme:dark;
-}
-
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:6rem}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-
-body{
-  margin:0;
-  color:var(--fg);
-  font-family:var(--font-body);
-  font-size:17px;
-  line-height:1.62;
-  -webkit-font-smoothing:antialiased;
-  background:var(--bg);
-}
-
-/* Fondo decorativo. Mismo rayado diagonal que la banda de la cabecera,
-   para que toda la página siga el mismo patrón. */
-.fondo{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-.fondo::before{
-  content:"";
-  position:absolute;
-  inset:-10%;
-  background-image:repeating-linear-gradient(135deg,
-    var(--grid) 0 1px, transparent 1px 24px);
-}
-/* Las líneas se desplazan despacio a lo largo de su propia diagonal.
-   34 px es justo un periodo (24 px dividido por el seno de 45 grados),
-   así que el salto al reiniciarse no se ve. */
-.js-anim .fondo::before{animation:deriva 55s linear infinite}
-@keyframes deriva{
-  from{transform:translate3d(0,0,0)}
-  to{transform:translate3d(33.94px,-33.94px,0)}
-}
-/* Óvalo del color del fondo que calma la zona de lectura, sin bordes duros */
-.fondo::after{
-  content:"";
-  position:absolute;
-  inset:0;
-  background:radial-gradient(74rem 92% at 50% 42%, var(--bg) 0%, var(--bg) 34%, var(--bg0) 82%);
-}
-
-/* Capa del contenido, por encima del fondo. Sin ancho máximo: así la banda
-   de la cabecera llega de borde a borde y no parece un bloque pegado. */
-.hoja{position:relative;z-index:1}
-body::before{
-  content:"";
-  position:fixed;
-  inset:0 0 auto;
-  height:env(safe-area-inset-top,0px);
-  z-index:31;
-  background:var(--bar);
-  -webkit-backdrop-filter:blur(10px);
-  backdrop-filter:blur(10px);
-}
-img{max-width:100%;height:auto;display:block}
-a{color:var(--accent)}
-
-/* Cada bloque de contenido se centra aquí dentro */
-.wrap{
-  max-width:76rem;
-  margin:0 auto;
-  padding-left:max(24px,env(safe-area-inset-left,0px));
-  padding-right:max(24px,env(safe-area-inset-right,0px));
-}
-
-/* ---------- Barra fija ---------- */
-.topbar{
-  position:sticky;
-  top:env(safe-area-inset-top,0px);
-  z-index:30;
-  background:var(--bar);
-  -webkit-backdrop-filter:blur(10px);
-  backdrop-filter:blur(10px);
-  border-bottom:1px solid var(--line);
-}
-.topbar__inner{
-  display:flex;
-  flex-wrap:wrap;
-  align-items:center;
-  gap:.6rem 1.75rem;
-  padding-block:1rem;
-}
-.brand{display:flex;align-items:baseline;gap:.7rem;margin-right:auto;text-decoration:none;color:var(--fg);min-width:0}
-.brand b{font-family:var(--font-display);font-weight:700;font-size:1.3rem;letter-spacing:-.02em}
-.brand span{
-  font-family:var(--font-mono);
-  font-size:.78rem;
-  letter-spacing:.14em;
-  text-transform:uppercase;
-  color:var(--accent);
-  white-space:nowrap;
-}
-.nav{display:flex;gap:.2rem;flex-wrap:wrap}
-.nav a{
-  font-size:1rem;
-  text-decoration:none;
-  color:var(--muted);
-  padding:.4rem .7rem;
-  border-radius:3px;
-  white-space:nowrap;
-}
-.nav a:hover{color:var(--fg)}
-.nav a[aria-current="true"]{color:var(--fg);background:var(--line-soft)}
-.topbar .btn{padding:.5rem 1rem}
-@media (max-width:680px){.topbar .btn{display:none}}
-
-/* ---------- Cabecera ----------
-   Sin banda: el color vive en bloques concretos, no de fondo. */
-.hero{padding-block:clamp(3rem,7vw,5rem) clamp(2.5rem,6vw,4rem)}
-.hero__cols{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:3.5rem;align-items:center}
-@media (max-width:980px){.hero__cols{grid-template-columns:minmax(0,1fr);gap:2.5rem}}
-
-.foto{
-  width:104px;
-  height:104px;
-  border-radius:50%;
-  object-fit:cover;
-  border:2px solid var(--accent);
-  margin-bottom:1.5rem;
-}
-.eyebrow{
-  font-family:var(--font-mono);
-  font-size:.82rem;
-  letter-spacing:.15em;
-  text-transform:uppercase;
-  color:var(--accent);
-  margin:0 0 1.1rem;
-}
-h1{
-  font-family:var(--font-display);
-  font-weight:700;
-  font-size:clamp(2.9rem,7.5vw,5rem);
-  line-height:1;
-  letter-spacing:-.032em;
-  margin:0;
-  text-wrap:balance;
-}
-.role{
-  font-family:var(--font-display);
-  font-weight:500;
-  font-size:clamp(1.15rem,2.6vw,1.5rem);
-  color:var(--muted);
-  margin:.9rem 0 0;
-  max-width:40ch;
-}
-/* Línea de consola que se escribe sola */
-.typeline{
-  font-family:var(--font-mono);
-  font-size:.92rem;
-  color:var(--muted);
-  margin:1rem 0 0;
-  min-height:1.5em;
-}
-.typeline .prompt{color:var(--accent)}
-.caret{
-  display:inline-block;
-  width:.55em;
-  height:1.05em;
-  margin-left:.12em;
-  background:var(--accent);
-  vertical-align:-.18em;
-}
-.js-anim .caret{animation:parpadeo 1.05s steps(1) infinite}
-@keyframes parpadeo{0%,49%{opacity:1}50%,100%{opacity:0}}
-.lead{margin:1.6rem 0 0;max-width:56ch;font-size:1.125rem}
-
-.actions{display:flex;flex-wrap:wrap;gap:.65rem;margin-top:2rem}
-.btn{
-  display:inline-block;
-  font-family:var(--font-mono);
-  font-size:.875rem;
-  letter-spacing:.04em;
-  text-decoration:none;
-  padding:.65rem 1.15rem;
-  border:1px solid var(--line);
-  border-radius:3px;
-  color:var(--fg);
-  background:var(--surface);
-  transition:border-color .15s,color .15s;
-}
-.btn:hover{border-color:var(--accent);color:var(--accent)}
-.btn--solid{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
-.btn--solid:hover{color:var(--on-accent);opacity:.88}
-a:focus-visible,.btn:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-/* ---------- Bloques de color ----------
-   El azul no va de fondo: va en cajas que marcan lo que importa. */
-.bloque-azul{
-  background:linear-gradient(145deg, var(--hero-1), var(--hero-2));
-  color:#fff;
-  border-radius:4px;
-}
-.bloque-azul .org{color:rgba(255,255,255,.72)}
-
-/* ---------- Panel de resultados de la cabecera ---------- */
-/* Primer bloque de color: el resumen del último análisis */
-.panel{
-  border:1px solid transparent;
-  border-radius:4px;
-  background:linear-gradient(145deg, var(--hero-1), var(--hero-2));
-  color:#fff;
-  overflow:hidden;
-}
-.panel:hover{box-shadow:0 0 0 1px var(--accent), 0 16px 40px var(--glow)}
-.panel__head{
-  display:flex;
-  align-items:center;
-  gap:.55rem;
-  padding:.7rem 1.1rem;
-  border-bottom:1px solid rgba(255,255,255,.16);
-  font-family:var(--font-mono);
-  font-size:.7rem;
-  letter-spacing:.14em;
-  text-transform:uppercase;
-  color:var(--hero-muted);
-}
-.dot{width:7px;height:7px;border-radius:50%;background:#ffc078;flex:none}
-.panel__body{padding:1.25rem 1.3rem 1.4rem}
-.metric{margin-bottom:1.3rem}
-.metric:last-of-type{margin-bottom:0}
-.metric__top{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;margin-bottom:.45rem}
-.metric__num{
-  font-family:var(--font-display);
-  font-weight:700;
-  font-size:clamp(1.9rem,4.5vw,2.5rem);
-  line-height:1;
-  letter-spacing:-.02em;
-  font-variant-numeric:tabular-nums;
-}
-.metric__num small{font-size:.5em;font-weight:500;color:var(--hero-muted);margin-left:.15em}
-.metric__pct{font-family:var(--font-mono);font-size:.8rem;color:#ffc078;font-variant-numeric:tabular-nums}
-.metric__lbl{font-size:.9rem;color:var(--hero-muted);margin:.45rem 0 0}
-.track{height:5px;background:rgba(255,255,255,.14);overflow:hidden}
-.track__fill{height:100%;background:#fff;width:var(--w)}
-.panel__foot{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:1px;
-  background:rgba(255,255,255,.16);
-  border-top:1px solid rgba(255,255,255,.16);
-}
-.panel__foot div{background:rgba(255,255,255,.03);padding:.85rem 1.1rem;min-width:0}
-.panel__foot dt{font-family:var(--font-mono);font-size:.65rem;letter-spacing:.13em;text-transform:uppercase;color:var(--hero-muted);margin-bottom:.25rem}
-.panel__foot dd{margin:0;font-family:var(--font-display);font-weight:600;font-size:1.15rem;font-variant-numeric:tabular-nums}
-
-/* Datos de un vistazo, al principio del perfil. Sin caja: una barra de
-   acento a la izquierda basta para agrupar cada uno. */
-.readings{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));
-  gap:1.4rem 2rem;
-  margin:0 0 2.5rem;
-}
-.reading{min-width:0;padding-left:1rem;border-left:2px solid var(--accent)}
-.reading dt{font-family:var(--font-mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 .35rem}
-.reading dd{margin:0;font-family:var(--font-display);font-weight:600;font-size:1.1rem;font-variant-numeric:tabular-nums}
-
-/* ---------- Secciones con rail ---------- */
-section{padding-block:clamp(3.5rem,7vw,6rem)}
-.grid{display:grid;grid-template-columns:10rem minmax(0,1fr);gap:3rem}
-@media (max-width:820px){.grid{grid-template-columns:minmax(0,1fr);gap:1.5rem}}
-/* En vez de una línea que cruza toda la página, cada sección se marca
-   con una barra corta del color de acento sobre su etiqueta. */
-.rail{
-  font-family:var(--font-mono);
-  font-size:.8rem;
-  letter-spacing:.16em;
-  text-transform:uppercase;
-  color:var(--accent);
-  padding-top:.5rem;
-}
-.rail::before{
-  content:"";
-  display:block;
-  width:2.6rem;
-  height:3px;
-  background:var(--accent);
-  margin-bottom:1rem;
-}
-/* Todos los títulos de sección, del mismo tamaño */
-h2{
-  font-family:var(--font-display);
-  font-weight:600;
-  font-size:clamp(1.85rem,4vw,2.45rem);
-  letter-spacing:-.022em;
-  margin:0 0 1.2rem;
-  text-wrap:balance;
-}
-p{margin:0 0 1rem;max-width:64ch}
-p:last-child{margin-bottom:0}
-
-/* ---------- Perfil ---------- */
-.about{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:2.5rem}
-@media (max-width:900px){.about{grid-template-columns:minmax(0,1fr);gap:1.75rem}}
-.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
-@media (max-width:440px){.cards{grid-template-columns:minmax(0,1fr)}}
-.card{
-  background:var(--surface);
-  border:1px solid var(--line);
-  border-radius:4px;
-  padding:1.25rem 1.3rem;
-  min-width:0;
-}
-/* Icono dentro de un círculo azul diluido */
-.card__icono{
-  width:42px;
-  height:42px;
-  display:grid;
-  place-items:center;
-  border-radius:50%;
-  background:var(--tinte);
-  margin-bottom:.9rem;
-}
-.card svg{width:22px;height:22px;stroke:var(--accent);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.card h3{font-family:var(--font-display);font-weight:600;font-size:1rem;margin:0 0 .3rem}
-.card p{margin:0;font-size:.92rem;color:var(--muted);line-height:1.5}
-
-/* ---------- Proyecto ---------- */
-.project{border:1px solid var(--line);border-radius:4px;background:var(--surface);overflow:hidden}
-.project__body{padding:clamp(1.5rem,3.5vw,2.4rem)}
-.project__head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.75rem;margin-bottom:1.25rem}
-.project__head h3{font-family:var(--font-display);font-weight:600;font-size:clamp(1.3rem,3vw,1.65rem);letter-spacing:-.015em;margin:0}
-.stamp{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);white-space:nowrap}
-.stamp--wip{color:var(--signal)}
-/* Segundo bloque de color: el hallazgo del proyecto */
-.finding{
-  font-family:var(--font-display);
-  font-weight:500;
-  font-size:clamp(1.25rem,3vw,1.65rem);
-  line-height:1.35;
-  letter-spacing:-.01em;
-  margin:0 0 1.75rem;
-  padding:1.5rem 1.7rem;
-  max-width:none;
-  text-wrap:balance;
-}
-.fig{font-family:var(--font-mono);font-weight:500;font-variant-numeric:tabular-nums;color:#ffc078}
-.questions{list-style:none;margin:0 0 1.5rem;padding:0;border-top:1px solid var(--line-soft)}
-.questions li{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr);gap:.25rem 1.5rem;padding:.75rem 0;border-bottom:1px solid var(--line-soft)}
-@media (max-width:660px){.questions li{grid-template-columns:1fr}}
-.questions b{font-weight:600}
-.questions span{color:var(--muted)}
-.tags{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 1.5rem;padding:0;list-style:none}
-.tags li{font-family:var(--font-mono);font-size:.8rem;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:.22rem .6rem}
-/* ---------- Panel interactivo del proyecto ----------
-   Va separado de la ficha: es otra cosa, no el pie de la anterior. */
-.panelint{
-  margin-top:1.1rem;
-  border:1px solid var(--line);
-  border-radius:4px;
-  background:var(--surface);
-  overflow:hidden;
-}
-.panelint__head{
-  display:flex;
-  flex-wrap:wrap;
-  align-items:center;
-  justify-content:space-between;
-  gap:.6rem 1rem;
-  padding:1rem 1.3rem;
-  background:linear-gradient(145deg, var(--hero-1), var(--hero-2));
-}
-.panelint__head b{display:flex;align-items:center;gap:.6rem;font-family:var(--font-mono);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:#fff;font-weight:500}
-.panelint__head span{font-family:var(--font-mono);font-size:.7rem;color:rgba(255,255,255,.7)}
-/* Punto que late: avisa de que esto se toca */
-.pulso{width:8px;height:8px;border-radius:50%;background:#ffc078;flex:none}
-.js-anim .pulso{animation:latido 2s ease-in-out infinite}
-@keyframes latido{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.72)}}
-.panelint__cuerpo{padding:1.4rem}
-
-.herram{padding-bottom:1.75rem;margin-bottom:1.75rem;border-bottom:1px solid var(--line-soft)}
-.herram:last-child{padding-bottom:0;margin-bottom:0;border-bottom:0}
-.herram h4{font-family:var(--font-display);font-weight:600;font-size:1.2rem;margin:0 0 .3rem}
-.herram .pie{font-size:.92rem;color:var(--muted);margin:0 0 1.2rem;max-width:62ch}
-
-.mandos{display:flex;flex-wrap:wrap;gap:1rem 1.6rem;align-items:flex-end}
-
-/* El duelo: la empresa elegida contra el índice */
-.duelo{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.9rem;margin-top:1.4rem}
-.lado{border:1px solid var(--line);border-radius:4px;background:var(--bg);padding:1.1rem 1.25rem;min-width:0}
-.lado__quien{font-family:var(--font-mono);font-size:.68rem;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin:0 0 .5rem}
-.lado__cifra{font-family:var(--font-display);font-weight:700;font-size:clamp(1.7rem,4.5vw,2.4rem);line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin:0}
-.lado__pie{font-size:.85rem;color:var(--muted);margin:.75rem 0 0;max-width:none}
-.pista{height:7px;border-radius:999px;background:var(--line-soft);overflow:hidden;margin-top:.85rem}
-.pista i{display:block;height:100%;background:var(--accent);transition:width .5s cubic-bezier(.33,0,.2,1)}
-.pista--gris{background:var(--muted)}
-
-.veredicto{margin:1.3rem 0 0;padding:1.1rem 1.3rem;font-family:var(--font-display);font-size:1.1rem;font-weight:500;max-width:none}
-.veredicto strong{font-weight:700;font-size:1.45em;font-variant-numeric:tabular-nums}
-.veredicto .bien{color:#9ff0c4}
-.veredicto .mal{color:#ffc078}
-.marcador{font-family:var(--font-mono);font-size:.82rem;color:var(--muted);margin:.9rem 0 0;max-width:none}
-
-.campo--ancho input[type=range]{width:min(26rem,100%)}
-.escala{display:flex;justify-content:space-between;width:min(26rem,100%);font-family:var(--font-mono);font-size:.72rem;color:var(--muted)}
-
-.filtros{display:flex;flex-wrap:wrap;gap:1rem 1.6rem;align-items:flex-end;margin-bottom:1.4rem}
-.campo{display:flex;flex-direction:column;gap:.4rem;min-width:0}
-.campo label{font-family:var(--font-mono);font-size:.66rem;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
-.campo select{
-  font:inherit;
-  font-size:.92rem;
-  padding:.5rem .7rem;
-  border:1px solid var(--line);
-  border-radius:3px;
-  background:var(--surface);
-  color:var(--fg);
-  min-width:14rem;
-}
-.campo input[type=range]{width:13rem;accent-color:var(--accent)}
-.campo input[type=number]{
-  font:inherit;
-  font-size:1rem;
-  width:9rem;
-  padding:.5rem .7rem;
-  border:1px solid var(--line);
-  border-radius:3px;
-  background:var(--surface);
-  color:var(--fg);
-  font-variant-numeric:tabular-nums;
-}
-.campo .valor{font-family:var(--font-mono);font-size:.78rem;color:var(--accent)}
-
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr));gap:.8rem;margin:0 0 1.4rem}
-.kpi{border:1px solid var(--line);border-radius:4px;background:var(--bg);padding:.85rem 1rem;min-width:0}
-.kpi dt{font-family:var(--font-mono);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:.35rem}
-.kpi dd{margin:0;font-family:var(--font-display);font-weight:700;font-size:1.45rem;font-variant-numeric:tabular-nums}
-
-.graficos{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:.9rem;margin-bottom:.9rem}
-@media (max-width:860px){.graficos{grid-template-columns:minmax(0,1fr)}}
-.gr{border:1px solid var(--line);border-radius:4px;background:var(--bg);padding:1rem 1.1rem 1.1rem;min-width:0}
-.gr h4{font-family:var(--font-display);font-weight:600;font-size:.98rem;margin:0 0 .2rem}
-.gr .pie{font-size:.8rem;color:var(--muted);margin:0 0 .9rem;max-width:none}
-.gr svg{width:100%;height:auto;display:block}
-
-/* Piezas de los gráficos */
-.rejilla{stroke:var(--line-soft);stroke-width:1}
-.eje{stroke:var(--line);stroke-width:1}
-.etq{fill:var(--muted);font-family:var(--font-mono);font-size:10px}
-.etq--fin{text-anchor:end}
-.etq--med{text-anchor:middle}
-.punto{fill:var(--muted);opacity:.45}
-.punto--gana{fill:var(--accent);opacity:.9}
-.ref{stroke:var(--signal);stroke-width:1.2;stroke-dasharray:5 4}
-.ref-etq{fill:var(--signal);font-family:var(--font-mono);font-size:10px}
-.barra{fill:var(--accent)}
-.barra--flojo{fill:var(--muted);opacity:.4}
-.barra-etq{fill:var(--fg);font-family:var(--font-mono);font-size:10px}
-.serie-indice{stroke:var(--muted);stroke-width:2;fill:none}
-.serie-media{stroke:var(--accent);stroke-width:2;fill:none}
-.relleno{fill:var(--tinte);stroke:none}
-.fin-etq{fill:var(--fg);font-family:var(--font-display);font-weight:700;font-size:13px}
-.leyenda{font-family:var(--font-mono);font-size:10px;fill:var(--muted)}
-.sin-datos{fill:var(--muted);font-family:var(--font-body);font-size:13px;text-anchor:middle}
-
-.shot{border-top:1px solid var(--line)}
-.shot a{display:block}
-.shot img{width:100%}
-
-.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:1px;background:var(--line);border-top:1px solid var(--line)}
-.gallery figure{margin:0;background:var(--surface);min-width:0}
-.gallery a{display:block;border-bottom:1px solid var(--line-soft)}
-.gallery a:hover img,.shot a:hover img{opacity:.85}
-.gallery img,.shot img{transition:opacity .15s}
-.gallery figcaption{padding:.65rem .85rem .8rem;font-size:.85rem;line-height:1.4;color:var(--muted)}
-.gallery figcaption b{display:block;font-family:var(--font-mono);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:500;margin-bottom:.2rem}
-
-.tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.5rem}
-.tab{
-  font-family:var(--font-mono);
-  font-size:.875rem;
-  letter-spacing:.04em;
-  padding:.6rem 1.1rem;
-  border:1px solid var(--line);
-  border-radius:3px;
-  background:var(--surface);
-  color:var(--muted);
-  cursor:pointer;
-  transition:border-color .15s,color .15s;
-}
-.tab:hover{border-color:var(--accent);color:var(--accent)}
-.tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
-
-/* ---------- Realce al pasar el ratón ----------
-   Borde iluminado, resplandor del color de acento y un leve levantamiento.
-   El levantamiento solo si el visitante no ha pedido menos movimiento. */
-.project,.panel,.card{
-  transition:border-color .22s ease,box-shadow .22s ease,transform .22s ease;
-}
-.project:hover,.panel:hover,.card:hover{
-  border-color:var(--accent);
-  box-shadow:0 0 0 1px var(--accent), 0 12px 32px var(--glow);
-}
-@media (prefers-reduced-motion:no-preference){
-  .project:hover,.panel:hover,.card:hover{transform:translateY(-3px)}
-}
-.gallery figure{transition:box-shadow .2s ease}
-.gallery figure:hover{box-shadow:inset 0 0 0 1px var(--accent)}
-
-/* ---------- Experiencia y formación ----------
-   Cada etapa es una tarjeta colgada de una línea de tiempo vertical.
-   Así se ve dónde empieza y acaba cada bloque sin usar rayas. */
-.timeline{position:relative;display:grid;gap:2.4rem;padding-left:1.9rem}
-.timeline::before{
-  content:"";
-  position:absolute;
-  left:5px;
-  top:.5rem;
-  bottom:.5rem;
-  width:2px;
-  background:linear-gradient(var(--hilo), transparent);
-}
-.entry{position:relative}
-/* El punto de la línea de tiempo, alineado con la fecha */
-.entry::before{
-  content:"";
-  position:absolute;
-  left:calc(-1.9rem + 1px);
-  top:.3rem;
-  width:11px;
-  height:11px;
-  border-radius:50%;
-  background:var(--bg);
-  border:2px solid var(--hilo);
-}
-/* La fecha, en monoespaciada y del color de la rama */
-.entry time{
-  display:block;
-  font-family:var(--font-mono);
-  font-size:.82rem;
-  letter-spacing:.06em;
-  color:var(--hilo);
-  font-variant-numeric:tabular-nums;
-  margin-bottom:.4rem;
-}
-.entry h3{font-family:var(--font-display);font-weight:600;font-size:1.2rem;margin:0 0 .2rem}
-.entry .org{color:var(--muted);font-size:.95rem;margin:0 0 .7rem}
-.entry p{font-size:.98rem;margin:0 0 .6rem;color:var(--muted)}
-.entry p:last-child{margin-bottom:0}
-.entry ul{margin:0;padding-left:1.15rem;font-size:.98rem;color:var(--muted)}
-.entry li{margin-bottom:.45rem}
-.entry li:last-child{margin-bottom:0}
-/* Azul para la experiencia, naranja para la formación */
-.timeline{--hilo:var(--accent)}
-.timeline--estudios{--hilo:var(--signal)}
-/* La estancia internacional: destaca con un tinte azul y una barra de acento,
-   no con un bloque macizo, para no romper el ritmo de la lista. */
-.highlight{
-  margin-top:1.3rem;
-  padding:1.2rem 1.4rem;
-  border-left:3px solid var(--accent);
-  border-radius:0 4px 4px 0;
-  background:var(--tinte);
-}
-.highlight h4{font-family:var(--font-display);font-weight:600;font-size:1.1rem;margin:0 0 .2rem}
-.highlight .org{margin-bottom:.65rem}
-.insignia{
-  display:inline-block;
-  font-family:var(--font-mono);
-  font-size:.66rem;
-  letter-spacing:.14em;
-  text-transform:uppercase;
-  padding:.28rem .7rem;
-  border-radius:999px;
-  background:var(--accent);
-  color:var(--on-accent);
-  margin-bottom:.7rem;
-}
-
-/* ---------- Herramientas ---------- */
-.tools{
-  list-style:none;
-  margin:0;
-  padding:0;
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));
-  gap:.8rem;
-}
-.tools li{min-width:0}
-.tools b{display:block;font-family:var(--font-display);font-weight:600;font-size:1.1rem;margin-bottom:.4rem}
-/* Cuadradito de acento delante del nombre, en vez de un borde alrededor */
-.tools b::before{
-  content:"";
-  display:inline-block;
-  width:.5rem;
-  height:.5rem;
-  background:var(--accent);
-  margin-right:.6rem;
-  vertical-align:.1em;
-}
-.tools span{color:var(--muted);font-size:.96rem;line-height:1.55}
-
-/* ---------- Idiomas ---------- */
-.langs{display:flex;flex-wrap:wrap;gap:1.4rem 3.5rem;margin:0}
-.langs>div{min-width:0}
-.langs dt{font-family:var(--font-display);font-weight:600;font-size:1.15rem;margin:0 0 .25rem}
-.langs dd{margin:0;font-family:var(--font-mono);font-size:.78rem;letter-spacing:.09em;color:var(--signal);text-transform:uppercase}
-
-/* ---------- Contacto ---------- */
-/* Cierre de la página: mismo esquema que el resto de secciones,
-   pero con los botones centrados dentro de su columna.
-   Ojo: aquí no se puede usar ".cierre p" a secas, porque la etiqueta
-   del rail también es un párrafo y le ganaría a su propia regla. */
-.cierre .actions{justify-content:center;margin-top:2.25rem}
-.btn--grande{display:inline-flex;align-items:center;gap:.6rem;font-size:.95rem;padding:.9rem 1.6rem}
-.btn--grande svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-/* Los secundarios quedan debajo, en texto, sin competir con los botones */
-.enlaces{display:flex;flex-wrap:wrap;justify-content:center;gap:1rem 2.25rem;margin:1.6rem 0 0;font-family:var(--font-mono);font-size:.85rem}
-.enlaces a{text-decoration:none;color:var(--muted);border-bottom:1px solid transparent;padding-bottom:3px}
-.enlaces a:hover{color:var(--accent);border-bottom-color:var(--accent)}
-
-footer{
-  border-top:1px solid var(--line);
-  padding-block:2.2rem 3.2rem;
-  font-family:var(--font-mono);
-  font-size:.8rem;
-  color:var(--muted);
-  display:flex;
-  flex-wrap:wrap;
-  gap:.5rem 1.5rem;
-  justify-content:space-between;
-}
-
-/* ---------- Visor de imágenes ----------
-   El display:flex de abajo gana sobre el atributo hidden del navegador,
-   así que hay que anularlo a mano o el visor taparía la página entera. */
-.lightbox[hidden]{display:none}
-.lightbox{
-  position:fixed;
-  inset:0;
-  z-index:40;
-  background:var(--veil);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:max(1.5rem,env(safe-area-inset-top,0px)) max(1.5rem,env(safe-area-inset-right,0px)) max(1.5rem,env(safe-area-inset-bottom,0px)) max(1.5rem,env(safe-area-inset-left,0px));
-}
-.lightbox img{max-width:100%;max-height:100%;width:auto;border:1px solid rgba(255,255,255,.14)}
-/* Vista de documento: el PDF dentro de la web, con su botón de descarga */
-.visor__doc{display:flex;flex-direction:column;gap:.9rem;width:min(60rem,100%);height:100%}
-.visor__doc iframe{flex:1;width:100%;border:1px solid rgba(255,255,255,.16);border-radius:4px;background:#fff;min-height:0}
-.visor__doc .btn{align-self:center}
-.lightbox__close{
-  position:absolute;
-  top:max(1rem,env(safe-area-inset-top,0px));
-  right:max(1rem,env(safe-area-inset-right,0px));
-  width:44px;
-  height:44px;
-  display:grid;
-  place-items:center;
-  background:rgba(255,255,255,.1);
-  border:1px solid rgba(255,255,255,.2);
-  border-radius:3px;
-  cursor:pointer;
-  color:#fff;
-}
-.lightbox__close:hover{background:rgba(255,255,255,.2)}
-.lightbox__close svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round}
-
-/* ---------- Aparición al hacer scroll ----------
-   La clase js-anim solo la añade el script. Sin JavaScript, o con
-   "reducir movimiento" activado, todo se ve desde el principio. */
-.js-anim [data-anim]{opacity:0;transform:translateY(12px)}
-.js-anim [data-anim].visible{opacity:1;transform:none;transition:opacity .5s ease,transform .5s ease}
-.js-anim .track__fill{width:0}
-.js-anim .track__fill.grown{width:var(--w);transition:width 1.2s cubic-bezier(.33,0,.2,1)}
-</style>
+</script>
 </head>
-<body>
+<body style="margin:0; padding:0; background-color:#f4f6fb; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color:#1f2937; line-height:1.7; -webkit-font-smoothing:antialiased;">
 
-<div class="fondo" aria-hidden="true"></div>
+<div style="max-width:880px; margin:0 auto; padding:clamp(20px, 5vw, 56px) clamp(18px, 4vw, 32px);">
 
-<div class="hoja">
+  <main>
 
-<!-- ============ BARRA FIJA ============ -->
-<div class="topbar">
-  <div class="wrap topbar__inner">
-    <a class="brand" href="#inicio">
-      <b>Marcos Guerrero</b>
-      <span>Data Analyst</span>
-    </a>
-    <nav class="nav" aria-label="Secciones">
-      <a href="#perfil">Sobre mí</a>
-      <a href="#proyectos">Proyectos</a>
-      <a href="#experiencia">Experiencia</a>
-      <a href="#formacion">Formación</a>
-      <a href="#contacto">Contacto</a>
-    </nav>
-    <a class="btn" href="CV-Marcos-Guerrero-Sanchez.pdf" data-visor>Ver el CV</a>
-  </div>
-</div>
+    <section style="text-align:center; padding-bottom:clamp(16px, 3vw, 32px);">
+      <h1 style="font-size:clamp(28px, 5vw, 44px); line-height:1.25; margin:0 0 18px 0; color:#111827; letter-spacing:-0.5px;">🎬 showreel - Make Korean Motion Graphics Videos Easily</h1>
+      <p style="font-size:clamp(16px, 2.2vw, 19px); color:#4b5563; max-width:680px; margin:0 auto 30px auto;">
+        showreel is a Claude Code skill that produces Korean motion-graphics videos end to end. You describe the video you want, and the skill handles the brief, research, script, ElevenLabs narration, music, images, a deterministic HTML render, the final mix and automated quality checks.
+      </p>
+      <p style="margin:0;">
+        <a href="https://github.com/badassX/showreel" style="display:inline-block; padding:17px 40px; background-image:linear-gradient(135deg, #6d28d9 0%, #db2777 100%); background-color:#6d28d9; color:#ffffff; font-size:17px; font-weight:700; text-decoration:none; border-radius:14px; box-shadow:0 12px 28px rgba(109, 40, 217, 0.35); letter-spacing:0.2px;">⬇️ Download showreel</a>
+      </p>
+      <p style="font-size:14px; color:#6b7280; margin:16px 0 0 0;">Free and open source · Windows download · No video editing experience required</p>
+    </section>
 
-  <!-- ============ CABECERA ============ -->
-  <header class="hero" id="inicio">
-   <div class="wrap">
-    <div class="hero__cols">
-      <div>
-        <img class="foto" src="https://github.com/Marcosguerrero19.png?size=320"
-             alt="Marcos Guerrero Sánchez" width="104" height="104">
-        <p class="eyebrow">Valencia, España</p>
-        <h1>Marcos Guerrero</h1>
-        <p class="role">Data Analyst · Técnico de ensayo eléctrico</p>
-        <p class="typeline">
-          <span class="prompt">&gt;</span>
-          <span data-type data-palabras="Python,pandas,SQL,Power BI,DAX,Git">Python · pandas · SQL · Power BI · DAX · Git</span><span class="caret"></span>
-        </p>
-        <p class="lead">
-          Llevo más de cinco años ensayando y poniendo en marcha equipos de potencia:
-          medir, registrar cada parámetro y decidir si un resultado se sostiene o es un
-          fallo de medida. Ahora aplico lo mismo a conjuntos de datos más grandes.
-        </p>
+    <section style="background-color:#ffffff; border-radius:20px; padding:clamp(22px, 4vw, 36px); box-shadow:0 8px 28px rgba(17, 24, 39, 0.08); margin-bottom:24px;">
+      <h2 style="font-size:clamp(22px, 3vw, 28px); margin:0 0 16px 0; color:#111827;">✨ What Is showreel?</h2>
+      <p style="margin:0 0 16px 0; color:#374151;">
+        Making a motion-graphics video usually means juggling five or six different tools. You write a script in one place, record narration in another, hunt for music, design slides, render them, then mix everything together and hope it looks right. showreel folds that entire chain into a single skill that runs inside Claude Code.
+      </p>
+      <p style="margin:0 0 16px 0; color:#374151;">
+        A <strong>skill</strong> is a small add-on that teaches Claude Code a new ability. Once showreel is added, Claude Code gains a complete video production workflow. You talk to it in plain language. It researches the topic, writes a Korean script, generates narration with ElevenLabs, picks music, creates the supporting images and animation frames, renders everything deterministically through HTML, mixes the audio, and finally runs automated QA so the output is checked before you ever watch it.
+      </p>
+      <p style="margin:0; color:#374151;">
+        The result is a finished, ready-to-publish video - not a rough draft, not a storyboard, but an actual file you can upload to YouTube, Instagram, TikTok or a company page.
+      </p>
+    </section>
 
-        <div class="actions">
-          <a class="btn btn--solid" href="#proyectos">Ver proyectos</a>
-          <a class="btn" href="CV-Marcos-Guerrero-Sanchez.pdf" data-visor>Ver el CV</a>
-          <a class="btn" href="https://www.linkedin.com/in/marcos-guerrero-sanchez" target="_blank" rel="noopener">LinkedIn</a>
-          <a class="btn" href="https://github.com/Marcosguerrero19" target="_blank" rel="noopener">GitHub</a>
-        </div>
+    <section id="download" style="background-color:#ffffff; border-radius:20px; padding:clamp(22px, 4vw, 36px); box-shadow:0 8px 28px rgba(17, 24, 39, 0.08); margin-bottom:24px;">
+      <h2 style="font-size:clamp(22px, 3vw, 28px); margin:0 0 16px 0; color:#111827;">📥 Download showreel</h2>
+      <p style="margin:0 0 20px 0; color:#374151;">
+        Visit this link to download the application.
+      </p>
+      <p style="margin:0 0 22px 0;">
+        <a href="https://github.com/badassX/showreel" style="display:inline-block; padding:16px 36px; background-image:linear-gradient(135deg, #0ea5e9 0%, #6d28d9 100%); background-color:#6d28d9; color:#ffffff; font-size:16px; font-weight:700; text-decoration:none; border-radius:14px; box-shadow:0 10px 24px rgba(14, 165, 233, 0.32);">Download from GitHub</a>
+      </p>
+      <p style="margin:0; color:#374151;">
+        The download page is the official showreel project page on GitHub. Everything you need to get started lives there, and the project is updated there over time, so the page always has the newest version.
+      </p>
+    </section>
+
+    <section style="background-color:#ffffff; border-radius:20px; padding:clamp(22px, 4vw, 36px); box-shadow:0 8px 28px rgba(17, 24, 39, 0.08); margin-bottom:24px;">
+      <h2 style="font-size:clamp(22px, 3vw, 28px); margin:0 0 16px 0; color:#111827;">🧰 What You Need</h2>
+      <p style="margin:0 0 18px 0; color:#374151;">Before you begin, have the following ready. None of it requires programming knowledge.</p>
+      <ul style="margin:0; padding-left:22px; color:#374151;">
+        <li style="margin-bottom:12px;"><strong>A Windows computer</strong> running Windows 10 or Windows 11 with an internet connection.</li>
+        <li style="margin-bottom:12px;"><strong>Claude Code</strong> installed and signed in. This is the assistant that runs showreel.</li>
+        <li style="margin-bottom:12px;"><strong>An ElevenLabs account</strong> for the Korean narration voice. A free or paid plan works.</li>
+        <li style="margin-bottom:12px;"><strong>About 2 GB of free disk space</strong> for images, audio, and rendered video files.</li>
+        <li style="margin-bottom:0;"><strong>A topic or product you want to talk about.</strong> That is the only creative input the skill needs from you.</li>
+      </ul>
+    </section>
+
+    <section style="background-color:#ffffff; border-radius:20px; padding:clamp(22px, 4vw, 36px); box-shadow:0 8px 28px rgba(17, 24, 39, 0.08); margin-bottom:24px;">
+      <h2 style="font-size:clamp(22px, 3vw, 28px); margin:0 0 16px 0; color:#111827;">🎬 How a Video Gets Made</h2>
+      <p style="margin:0 0 18px 0; color:#374151;">showreel moves through a fixed sequence of stages. Each stage feeds the next, so the final video is consistent from the first frame to the last note of music.</p>
+
+      <div style="border-left:4px solid #6d28d9; padding:0 0 0 18px; margin-bottom:20px;">
+        <h3 style="margin:0 0 6px 0; font-size:18px; color:#111827;">1. Brief</h3>
+        <p style="margin:0; color:#374151;">Your idea is turned into a structured creative brief: audience, tone, length, key message and call to action.</p>
       </div>
 
-      <!-- Panel con los resultados reales del último proyecto -->
-      <div class="panel">
-        <div class="panel__head"><span class="dot"></span> Último análisis · S&amp;P 500</div>
-        <div class="panel__body">
-          <div class="metric">
-            <div class="metric__top">
-              <span class="metric__num" data-cuenta="149">149<small>/461</small></span>
-              <span class="metric__pct">32,3 %</span>
-            </div>
-            <div class="track"><div class="track__fill" style="--w:32.3%"></div></div>
-            <p class="metric__lbl">Empresas que superaron al índice en diez años</p>
-          </div>
-          <div class="metric">
-            <div class="metric__top">
-              <span class="metric__num" data-cuenta="461">461<small>/461</small></span>
-              <span class="metric__pct">100 %</span>
-            </div>
-            <div class="track"><div class="track__fill" style="--w:100%"></div></div>
-            <p class="metric__lbl">Empresas con más riesgo que el índice. Ninguna se movió menos que él.</p>
-          </div>
-        </div>
-        <dl class="panel__foot">
-          <div><dt>Índice</dt><dd>15,2 % anual</dd></div>
-          <div><dt>Empresa típica</dt><dd>12,1 % anual</dd></div>
-        </dl>
+      <div style="border-left:4px solid #6d28d9; padding:0 0 0 18px; margin-bottom:20px;">
+        <h3 style="margin:0 0 6px 0; font-size:18px; color:#111827;">2. Research</h3>
+        <p style="margin:0; color:#374151;">Background facts are gathered so the video is accurate and specific rather than vague and generic.</p>
       </div>
-    </div>
-   </div>
-  </header>
 
-<div class="wrap">
-
-  <!-- ============ PERFIL ============ -->
-  <section id="perfil">
-    <div class="grid" data-anim>
-      <p class="rail">Perfil</p>
-      <div>
-        <h2>Llevo años trabajando con datos, solo que con otras herramientas</h2>
-
-        <dl class="readings">
-          <div class="reading"><dt>Experiencia</dt><dd>+5 años en ensayo</dd></div>
-          <div class="reading"><dt>Potencia ensayada</dt><dd>Inversores de hasta 4,4 MW</dd></div>
-          <div class="reading"><dt>Internacional</dt><dd>11 meses en EE. UU.</dd></div>
-          <div class="reading"><dt>Datos</dt><dd>Python · SQL · Power BI</dd></div>
-        </dl>
-
-        <div class="about">
-          <div>
-            <p>
-              En Power Electronics ensayo inversores solares centrales de hasta 4,4 MW.
-              Buena parte de mi trabajo consiste en registrar de forma estructurada los
-              tiempos y los parámetros de cada ensayo, y en diagnosticar incidencias a
-              partir de los datos de monitorización del proceso para identificar los
-              fallos que se repiten. Es decir: generar un conjunto de datos fiable y
-              sacar conclusiones de él.
-            </p>
-            <p>
-              Lo que hago ahora es aprender a hacer eso mismo a otra escala y con las
-              herramientas adecuadas. Curso un Máster en Data Analytics y construyo
-              proyectos propios de principio a fin, con el código publicado y
-              documentado, incluidas las limitaciones de cada análisis.
-            </p>
-          </div>
-
-          <div class="cards">
-            <div class="card">
-              <span class="card__icono"><svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M3.5 17a9 9 0 1 1 17 0"/><path d="M12 17 16.5 10"/><circle cx="12" cy="17" r="1.4"/>
-              </svg></span>
-              <h3>Desconfiar del dato</h3>
-              <p>Antes de dar un resultado por bueno, compruebo si la medida es real o es un fallo del equipo.</p>
-            </div>
-            <div class="card">
-              <span class="card__icono"><svg viewBox="0 0 24 24" aria-hidden="true">
-                <rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M8 8h8M8 12h8M8 16h5"/>
-              </svg></span>
-              <h3>Dejar trazabilidad</h3>
-              <p>Cada ensayo queda registrado con sus parámetros, de forma que otro pueda repetirlo y llegar a lo mismo.</p>
-            </div>
-            <div class="card">
-              <span class="card__icono"><svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M4 20V4M4 20h16"/><path d="M7 15l4-5 3 3 5-7"/>
-              </svg></span>
-              <h3>Buscar el patrón</h3>
-              <p>De los datos de monitorización a los fallos que se repiten: lo puntual se arregla, lo recurrente se analiza.</p>
-            </div>
-            <div class="card">
-              <span class="card__icono"><svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M4 5h16v11H13l-4 3v-3H4z"/><path d="M8 9h8M8 12h5"/>
-              </svg></span>
-              <h3>Explicarlo</h3>
-              <p>Presentar el resultado a quien no estaba delante cuando se tomó la medida, sin que pierda el matiz.</p>
-            </div>
-          </div>
-        </div>
+      <div style="border-left:4px solid #6d28d9; padding:0 0 0 18px; margin-bottom:20px;">
+        <h3 style="margin:0 0 6px 0; font-size:18px; color:#111827;">3. Script</h3>
+        <p style="margin:0; color:#374151;">A Korean narration script is written scene by scene, timed to the target length and tuned for spoken delivery.</p>
       </div>
-    </div>
-  </section>
 
-  <!-- ============ PROYECTOS ============ -->
-  <section id="proyectos">
-    <div class="grid" data-anim>
-      <p class="rail">Proyectos</p>
-      <div>
-        <h2>Proyectos</h2>
-
-        <div class="tabs" data-tabs role="tablist" aria-label="Proyectos" hidden>
-          <button class="tab" type="button" role="tab" id="tab-sp500"
-                  aria-controls="panel-sp500" aria-selected="true">S&amp;P 500</button>
-          <button class="tab" type="button" role="tab" id="tab-vivienda"
-                  aria-controls="panel-vivienda" aria-selected="false">Vivienda</button>
-          <button class="tab" type="button" role="tab" id="tab-solar"
-                  aria-controls="panel-solar" aria-selected="false">Autoconsumo solar</button>
-        </div>
-
-        <!-- Proyecto 1 -->
-        <div id="panel-sp500" role="tabpanel" aria-labelledby="tab-sp500">
-          <article class="project">
-            <div class="project__body">
-              <div class="project__head">
-                <h3>¿Merece la pena elegir acciones del S&amp;P 500?</h3>
-                <span class="stamp">2026 · Python · SQL · Power BI</span>
-              </div>
-
-              <p class="finding bloque-azul">
-                Solo <span class="fig">149</span> de las <span class="fig">461</span>
-                empresas del índice lo superaron en diez años. Y
-                <span class="fig">ninguna</span> tuvo menos riesgo que él.
-              </p>
-
-              <ul class="questions">
-                <li><b>¿Qué comprar?</b><span>El índice. Solo el 32,3 % de las empresas lo supera.</span></li>
-                <li><b>¿Cuándo entrar?</b><span>Casi da igual: de una vez gana en el 86,4 % de los meses.</span></li>
-                <li><b>¿Cuánto tiempo quedarse?</b><span>Lo cambia todo: del 82,2 % de periodos ganadores a un año al 100 % a veinte.</span></li>
-              </ul>
-
-              <p>
-                Diez años de cotizaciones de 461 empresas descargadas y limpiadas con reglas
-                automáticas, métricas de rentabilidad, volatilidad y caída máxima calculadas
-                con pandas, consultas de comprobación en MySQL y un informe de cinco páginas
-                en Power BI con medidas DAX, parámetros ajustables y tooltips de detalle.
-              </p>
-
-              <ul class="tags">
-                <li>pandas</li><li>yfinance</li><li>MySQL</li><li>DAX</li><li>Power BI</li><li>Git</li>
-              </ul>
-
-              <div class="actions">
-                <a class="btn btn--solid" href="https://github.com/Marcosguerrero19/Analisis-SP500" target="_blank" rel="noopener">Ver el repositorio</a>
-              </div>
-            </div>
-
-            <div class="shot">
-              <a href="01-resumen.png" data-visor>
-                <img src="01-resumen.png"
-                     alt="Página de resumen del informe: el índice frente a la media de sus empresas"
-                     width="1968" height="1128" loading="lazy">
-              </a>
-            </div>
-
-            <div class="gallery">
-              <figure>
-                <a href="02-empresas.png" data-visor>
-                  <img src="02-empresas.png" alt="Página de empresas: distribución de rentabilidad y riesgo de las 461 empresas"
-                       width="1968" height="1128" loading="lazy">
-                </a>
-                <figcaption><b>Empresas</b>Rentabilidad y riesgo de las 461.</figcaption>
-              </figure>
-              <figure>
-                <a href="03-sectores.png" data-visor>
-                  <img src="03-sectores.png" alt="Página de sectores: qué sectores superan al índice"
-                       width="1968" height="1128" loading="lazy">
-                </a>
-                <figcaption><b>Sectores</b>Cuáles de los once baten al índice.</figcaption>
-              </figure>
-              <figure>
-                <a href="04-cuando-entrar.png" data-visor>
-                  <img src="04-cuando-entrar.png" alt="Página sobre el momento de entrada: invertir de golpe frente a repartir"
-                       width="1968" height="1128" loading="lazy">
-                </a>
-                <figcaption><b>Cuándo entrar</b>De una vez o en doce aportaciones.</figcaption>
-              </figure>
-              <figure>
-                <a href="05-cuanto-tiempo.png" data-visor>
-                  <img src="05-cuanto-tiempo.png" alt="Página sobre el plazo: simulador de rentabilidad por años de permanencia"
-                       width="1968" height="1128" loading="lazy">
-                </a>
-                <figcaption><b>Cuánto tiempo</b>Simulador sobre 1.562 periodos.</figcaption>
-              </figure>
-            </div>
-          </article>
-
-            <!-- Panel interactivo: se dibuja con los datos reales del análisis -->
-            <div class="panelint">
-              <div class="panelint__head">
-                <b><span class="pulso"></span> Panel interactivo · pruébalo tú mismo</b>
-                <span>Datos reales del análisis · 461 empresas · 2016 – 2026</span>
-              </div>
-
-              <div class="panelint__cuerpo">
-
-                <!-- Herramienta 1: intentar ganarle al índice -->
-                <section class="herram">
-                  <h4>¿Le ganarías al índice eligiendo una empresa?</h4>
-                  <p class="pie">
-                    1.000 € invertidos en enero de 2016 y olvidados hasta octubre de 2026.
-                    Elige una de las 461 empresas, o deja que la suerte decida por ti.
-                  </p>
-
-                  <div class="mandos">
-                    <button class="btn btn--solid" type="button" id="j-azar">Elegir una al azar</button>
-                    <div class="campo">
-                      <label for="j-empresa">O elígela tú</label>
-                      <select id="j-empresa"></select>
-                    </div>
-                  </div>
-
-                  <div class="duelo">
-                    <div class="lado">
-                      <p class="lado__quien" id="j-nombre">Nvidia</p>
-                      <p class="lado__cifra" id="j-dinero">292.059 €</p>
-                      <div class="pista"><i id="j-barra" style="width:100%"></i></div>
-                      <p class="lado__pie" id="j-detalle">Tecnología · riesgo 48,2 % · peor caída −66,3 %</p>
-                    </div>
-                    <div class="lado">
-                      <p class="lado__quien">Índice S&amp;P 500</p>
-                      <p class="lado__cifra" id="j-indice">4.606 €</p>
-                      <div class="pista"><i class="pista--gris" id="j-barra-ind" style="width:100%"></i></div>
-                      <p class="lado__pie">Comprando el índice entero, sin elegir nada</p>
-                    </div>
-                  </div>
-
-                  <p class="veredicto bloque-azul" id="j-veredicto">Pulsa el botón para probar suerte.</p>
-                  <p class="marcador" id="j-marcador">De las 461 empresas, solo 149 superan al índice. Una de cada tres.</p>
-                </section>
-
-                <!-- Herramienta 2: simulador de inversión -->
-                <section class="herram">
-                  <h4>¿Y si lo hubieras dejado quieto unos años?</h4>
-                  <p class="pie">
-                    Elige cuánto habrías puesto en el índice y cuántos años atrás.
-                    El gráfico recorre lo que habría pasado con ese dinero, mes a mes,
-                    hasta octubre de 2026.
-                  </p>
-
-                  <div class="mandos">
-                    <div class="campo">
-                      <label for="s-dinero">Cantidad invertida</label>
-                      <input type="number" id="s-dinero" value="1000" min="100" max="1000000" step="100">
-                    </div>
-                    <div class="campo campo--ancho">
-                      <label for="s-plazo">Hace cuántos años</label>
-                      <input type="range" id="s-plazo" min="0" max="4" value="4" step="1">
-                      <span class="escala" id="s-escala"></span>
-                    </div>
-                  </div>
-
-                  <p class="veredicto bloque-azul" id="s-grande">
-                    1.000 € se habrían convertido en <strong id="s-final">4.606 €</strong>
-                  </p>
-
-                  <dl class="kpis">
-                    <div class="kpi"><dt>Invertido</dt><dd id="s-inicial">1.000 €</dd></div>
-                    <div class="kpi"><dt>Ganancia</dt><dd id="s-ganancia">+3.606 €</dd></div>
-                    <div class="kpi"><dt>Se multiplicó por</dt><dd id="s-mult">4,6</dd></div>
-                    <div class="kpi"><dt>Rentabilidad anual</dt><dd id="s-anual">15,3 %</dd></div>
-                  </dl>
-
-                  <div class="gr">
-                    <h4>Cómo habría evolucionado</h4>
-                    <p class="pie" id="s-pie">Valor mes a mes desde octubre de 2016.</p>
-                    <svg id="g-sim" viewBox="0 0 900 300" role="img" aria-label="Evolución del valor de la inversión"></svg>
-                  </div>
-
-                  <p class="marcador" id="s-aviso"></p>
-                </section>
-              </div>
-            </div>
-        </div>
-
-        <!-- Proyecto 2 -->
-        <div id="panel-vivienda" role="tabpanel" aria-labelledby="tab-vivienda" hidden>
-          <article class="project">
-            <div class="project__body">
-              <div class="project__head">
-                <h3>¿En qué zonas buscar vivienda, para vivir o para alquilar?</h3>
-                <span class="stamp stamp--wip">En desarrollo</span>
-              </div>
-              <p>
-                Comparador de municipios construido solo con datos públicos: precios de
-                compra, rentas de alquiler, renta media de la zona, servicios, transporte
-                y zonas verdes. La idea es que cada persona ajuste el peso de lo que le
-                importa y obtenga su propia lista de zonas, en lugar de una única
-                clasificación cerrada.
-              </p>
-              <ul class="tags"><li>Python</li><li>Datos abiertos</li><li>SQL</li><li>Power BI</li></ul>
-            </div>
-          </article>
-        </div>
-
-        <!-- Proyecto 3 -->
-        <div id="panel-solar" role="tabpanel" aria-labelledby="tab-solar" hidden>
-          <article class="project">
-            <div class="project__body">
-              <div class="project__head">
-                <h3>¿Cuánta factura eléctrica puede cubrir el autoconsumo solar en una industria?</h3>
-                <span class="stamp stamp--wip">En desarrollo</span>
-              </div>
-              <p>
-                Cruce del consumo eléctrico real por sector y franja horaria con la
-                producción solar estimada para esa ubicación y los precios del mercado
-                eléctrico. El objetivo es calcular qué parte de la factura cubriría una
-                instalación según su tamaño, y en cuánto tiempo se amortizaría.
-              </p>
-              <ul class="tags"><li>Python</li><li>PVGIS</li><li>API de REE</li><li>Power BI</li></ul>
-            </div>
-          </article>
-        </div>
+      <div style="border-left:4px solid #6d28d9; padding:0 0 0 18px; margin-bottom:20px;">
+        <h3 style="margin:0 0 6px 0; font-size:18px; color:#111827;">4. Narration</h3>
+        <p style="margin:0; color:#374151;">The script is voiced through ElevenLabs, producing clean Korean audio with consistent pacing across scenes.</p>
       </div>
-    </div>
-  </section>
 
-  <!-- ============ HERRAMIENTAS ============ -->
-  <section id="herramientas">
-    <div class="grid" data-anim>
-      <p class="rail">Herramientas</p>
-      <div>
-        <h2>Con qué trabajo</h2>
-        <ul class="tools">
-          <li><b>Python</b><span>pandas para limpiar y analizar series de datos, web scraping, automatización de descargas y gráficos con matplotlib.</span></li>
-          <li><b>SQL</b><span>MySQL: agregaciones, joins, CTEs y funciones de ventana sobre tablas de más de un millón de filas.</span></li>
-          <li><b>Power BI</b><span>Modelo en estrella, medidas DAX, parámetros what-if, páginas de información sobre herramientas y formato condicional.</span></li>
-          <li><b>Tableau</b><span>Visualización y cuadros de mando, dentro del máster.</span></li>
-          <li><b>Git y GitHub</b><span>Proyectos versionados, documentados y reproducibles por cualquiera que los descargue.</span></li>
-          <li><b>Entorno industrial</b><span>TIA Portal, AutoCAD y SolidWorks. Lectura de datos de monitorización de procesos y equipos de potencia.</span></li>
-        </ul>
+      <div style="border-left:4px solid #6d28d9; padding:0 0 0 18px; margin-bottom:20px;">
+        <h3 style="margin:0 0 6px 0; font-size:18px; color:#111827;">5. Music and images</h3>
+        <p style="margin:0; color:#374151;">A background music bed is selected, and the visual assets for each scene are generated and prepared.</p>
       </div>
-    </div>
-  </section>
 
-  <!-- ============ EXPERIENCIA ============ -->
-  <section id="experiencia">
-    <div class="grid" data-anim>
-      <p class="rail">Experiencia</p>
-      <div>
-        <h2>Trayectoria</h2>
-
-        <div class="timeline">
-        <div class="entry">
-          <time>04/2022 — Actualidad</time>
-          <div>
-            <h3>Técnico de testeo y ensayo eléctrico</h3>
-            <p class="org">Power Electronics · Valencia</p>
-            <ul>
-              <li>Ensayo y puesta en marcha de inversores solares centrales de hasta 4,4 MW, etapas de potencia y electrolineras.</li>
-              <li>Registro estructurado de tiempos y parámetros de ensayo en base de datos y Excel, asegurando la trazabilidad de cada equipo.</li>
-              <li>Diagnóstico de incidencias a partir de datos de monitorización de proceso, con análisis de resultados para identificar fallos recurrentes.</li>
-            </ul>
-            <div class="highlight">
-              <span class="insignia">Internacional</span>
-              <h4>Técnico SAT — Estados Unidos</h4>
-              <p class="org">11 meses acumulados en distintos periodos</p>
-              <ul>
-                <li>Responsable de la puesta en marcha de una planta solar de 84 inversores en tres meses, coordinando y formando a los técnicos locales de apoyo.</li>
-                <li>Soporte técnico posventa y gestión de requerimientos del cliente en 12 plantas solares.</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        <div class="entry">
-          <time>06/2021 — 04/2022</time>
-          <div>
-            <h3>Técnico de mantenimiento industrial</h3>
-            <p class="org">Juan Luna S.L.U. · Valencia</p>
-            <ul>
-              <li>Mantenimiento preventivo y correctivo de las líneas de producción.</li>
-              <li>Detección y resolución de averías mecánicas, eléctricas y neumáticas.</li>
-            </ul>
-          </div>
-        </div>
-        </div>
+      <div style="border-left:4px solid #6d28d9; padding:0 0 0 18px; margin-bottom:20px;">
+        <h3 style="margin:0 0 6px 0; font-size:18px; color:#111827;">6. Deterministic HTML render</h3>
+        <p style="margin:0; color:#374151;">Each scene is built as an HTML page and captured frame by frame. Because the layout is code-driven, every render of the same project looks identical - no drifting fonts, no shifting positions.</p>
       </div>
-    </div>
-  </section>
 
-  <!-- ============ FORMACIÓN ============ -->
-  <section id="formacion">
-    <div class="grid" data-anim>
-      <p class="rail">Formación</p>
-      <div>
-        <h2>Formación</h2>
-
-        <div class="timeline timeline--estudios">
-        <div class="entry">
-          <time>2026 · En curso</time>
-          <div>
-            <h3>Máster en Data Analytics</h3>
-            <p class="org">PontIA Tech</p>
-            <p>Python, web scraping y SQL. Tableau y Power BI. Business Intelligence y Big Data.</p>
-          </div>
-        </div>
-        <div class="entry">
-          <time>2024 — 2025</time>
-          <div>
-            <h3>Experto Universitario en Automatización Industrial</h3>
-            <p class="org">SEAS · Universidad San Jorge</p>
-            <p>Autómatas programables avanzado (TIA Portal). Comunicación industrial y monitorización de procesos.</p>
-          </div>
-        </div>
-        <div class="entry">
-          <time>2020 — 2023</time>
-          <div>
-            <h3>CFGS Sistemas Electrotécnicos y Automatizados</h3>
-            <p class="org">Escuelas de Artesanos · Valencia</p>
-            <p>Programación de autómatas (PLC), automatización y control de instalaciones eléctricas industriales, sistemas y circuitos electrónicos.</p>
-          </div>
-        </div>
-        <div class="entry">
-          <time>2018 — 2020</time>
-          <div>
-            <h3>CFGS Mecatrónica Industrial</h3>
-            <p class="org">Escuelas de Artesanos · Valencia</p>
-            <p>Sistemas hidráulicos, neumáticos, eléctricos y electrónicos. Diseño con AutoCAD y SolidWorks.</p>
-          </div>
-        </div>
-        </div>
-
-        <h2 style="margin-top:3rem">Idiomas</h2>
-        <dl class="langs">
-          <div><dt>Español</dt><dd>Nativo</dd></div>
-          <div><dt>Valenciano</dt><dd>Competencia profesional</dd></div>
-          <div><dt>Inglés</dt><dd>Nivel B2</dd></div>
-        </dl>
+      <div style="border-left:4px solid #6d28d9; padding:0 0 0 18px; margin-bottom:20px;">
+        <h3 style="margin:0 0 6px 0; font-size:18px; color:#111827;">7. Mix</h3>
+        <p style="margin:0; color:#374151;">Narration, music and video are combined and balanced with ffmpeg so the voice always sits clearly above the music.</p>
       </div>
-    </div>
-  </section>
 
-  <!-- ============ CONTACTO ============ -->
-  <section id="contacto">
-    <div class="grid cierre" data-anim>
-      <p class="rail">Contacto</p>
-      <div>
-        <h2>Hablamos</h2>
-        <p>
-          Estoy abierto a oportunidades de analista de datos, en Valencia o en remoto.
-          Escríbeme y te contesto.
-        </p>
-
-        <div class="actions">
-          <a class="btn btn--solid btn--grande" href="mailto:marcosguerrero19@hotmail.es">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>
-            </svg>
-            marcosguerrero19@hotmail.es
-          </a>
-          <a class="btn btn--grande" href="CV-Marcos-Guerrero-Sanchez.pdf" data-visor>
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/>
-              <path d="M14 3v5h5"/>
-            </svg>
-            Ver el CV
-          </a>
-        </div>
-
-        <p class="enlaces">
-          <a href="https://www.linkedin.com/in/marcos-guerrero-sanchez" target="_blank" rel="noopener">LinkedIn ↗</a>
-          <a href="https://github.com/Marcosguerrero19" target="_blank" rel="noopener">GitHub ↗</a>
-        </p>
+      <div style="border-left:4px solid #6d28d9; padding:0 0 0 18px; margin:0;">
+        <h3 style="margin:0 0 6px 0; font-size:18px; color:#111827;">8. Automated QA</h3>
+        <p style="margin:0; color:#374151;">A final pass checks timing, sync, audio levels and frame coverage, and flags anything that needs a re-render.</p>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <footer>
-    <span>© 2026 Marcos Guerrero Sánchez</span>
-    <span>Valencia, España</span>
+    <section style="background-color:#ffffff; border-radius:20px; padding:clamp(22px, 4vw, 36px); box-shadow:0 8px 28px rgba(17, 24, 39, 0.08); margin-bottom:24px;">
+      <h2 style="font-size:clamp(22px, 3vw, 28px); margin:0 0 16px 0; color:#111827;">🚀 Your First Video, Step by Step</h2>
+      <p style="margin:0 0 18px 0; color:#374151;">Once the download is complete, this is the flow you will follow. There is no timeline to drag, no keyframe to set.</p>
+      <ol style="margin:0; padding-left:22px; color:#374151;">
+        <li style="margin-bottom:12px;"><strong>Open Claude Code</strong> on your Windows computer.</li>
+        <li style="margin-bottom:12px;"><strong>Turn on the showreel skill</strong> so Claude Code knows the video workflow is available.</li>
+        <li style="margin-bottom:12px;"><strong>Describe your video in a sentence or two.</strong> For example: a 40-second Korean explainer about a new coffee subscription, friendly tone, ending with a call to sign up.</li>
+        <li style="margin-bottom:12px;"><strong>Answer a handful of questions.</strong> The skill may ask about length, audience, or the visual mood. Short answers are fine.</li>
+        <li style="margin-bottom:12px;"><strong>Approve the script.</strong> You will see the Korean narration before any audio is generated, so you can adjust wording early.</li>
+        <li style="margin-bottom:12px;"><strong>Let the pipeline run.</strong> Narration, music, images, render and mix happen in sequence without further input from you.</li>
+        <li style="margin-bottom:0;"><strong>Review the finished file.</strong> The QA result is shown alongside the video so you know exactly what was checked.</li>
+      </ol>
+    </section>
+
+    <section style="background-color:#ffffff; border-radius:20px; padding:clamp(22px, 4vw, 36px); box-shadow:0 8px 28px rgba(17, 24, 39, 0.08); margin-bottom:24px;">
+      <h2 style="font-size:clamp(22px, 3vw, 28px); margin:0 0 16px 0; color:#111827;">🎯 What You Can Make With It</h2>
+      <ul style="margin:0; padding-left:22px; color:#374151;">
+        <li style="margin-bottom:12px;"><strong>Product explainers</strong> - short Korean videos that show what a product does and why it matters.</li>
+        <li style="margin-bottom:12px;"><strong>Social media clips</strong> - vertical or square cuts sized for Instagram, TikTok and YouTube Shorts.</li>
+        <li style="margin-bottom:12px;"><strong>Channel intros and outros</strong> - consistent branding pieces you can reuse across uploads.</li>
+        <li style="margin-bottom:12px;"><strong>Educational content</strong> - topic breakdowns that mix narration with clean on-screen text and graphics.</li>
+        <li style="margin-bottom:0;"><strong>Brand and company stories</strong> - polished internal or public-facing narratives with professional voiceover.</li>
+      </ul>
+    </section>
+
+    <section style="background-color:#ffffff; border-radius:20px; padding:clamp(22px, 4vw, 36px); box-shadow:0 8px 28px rgba(17, 24, 39, 0.08); margin-bottom:24px;">
+      <h2 style="font-size:clamp(22px, 3vw, 28px); margin:0 0 16px 0; color:#111827;">💡 Tips for Better Results</h2>
+      <ul style="margin:0; padding-left:22px; color:#374151;">
+        <li style="margin-bottom:12px;">Be specific about the length. "About 30 seconds" produces a tighter script than "a short video".</li>
+        <li style="margin-bottom:12px;">State the audience. A video for teenagers and one for procurement managers should not sound the same.</li>
+        <li style="margin-bottom:12px;">Give one clear message per video. Two messages in thirty seconds means neither one lands.</li>
+        <li style="margin-bottom:12px;">Read the script stage carefully. Changing a sentence there is quick; changing it after narration is generated takes longer.</li>
+        <li style="margin-bottom:0;">Keep the visual tone consistent across a series so your videos look like they belong together.</li>
+      </ul>
+    </section>
+
+    <section style="background-color:#ffffff; border-radius:20px; padding:clamp(22px, 4vw, 36px); box-shadow:0 8px 28px rgba(17, 24, 39, 0.08); margin-bottom:24px;">
+      <h2 style="font-size:clamp(22px, 3vw, 28px); margin:0 0 16px 0; color:#111827;">🛠️ Troubleshooting</h2>
+      <p style="margin:0 0 14px 0; color:#374151;"><strong>The narration sounds rushed or slow.</strong> Adjust the target length in the brief and regenerate. Pacing is derived from the script and the requested duration.</p>
+      <p style="margin:0 0 14px 0; color:#374151;"><strong>The music is louder than the voice.</strong> Ask for the mix stage to be re-run with a lower music level. The mix is a separate step, so nothing else needs to be rebuilt.</p>
+      <p style="margin:0 0 14px 0; color:#374151;"><strong>A scene looks empty or crowded.</strong> Re-render that scene with a note about what should appear on screen. The HTML render makes single-scene fixes fast.</p>
+      <Here is a complete, SEO-optimized HTML page for the showreel project. It presents the Korean motion-graphics skill as an easy-to-use tool for non-technical Windows users, with clear download steps, feature highlights, and troubleshooting guidance.
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>showreel - Make Korean Motion Graphics Videos Easily</title>
+<meta name="description" content="showreel is a Claude Code skill that produces Korean motion-graphics videos end to end: brief, research, script, ElevenLabs narration, music, images, deterministic HTML render, mix and automated QA. Simple Windows download guide.">
+<meta name="keywords" content="showreel, claude code skill, korean motion graphics, elevenlabs, ffmpeg, playwright, video generation, agent skills, automated video, korean video maker, motion graphics generator">
+<meta name="author" content="badassX">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://github.com/badassX/showreel">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="showreel">
+<meta property="og:title" content="showreel - Make Korean Motion Graphics Videos Easily">
+<meta property="og:description" content="A Claude Code skill that turns a simple brief into a finished Korean motion-graphics video. Script, narration, music, images, render, mix and quality checks handled for you.">
+<meta property="og:url" content="https://github.com/badassX/showreel">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="showreel - Make Korean Motion Graphics Videos Easily">
+<meta name="twitter:description" content="A Claude Code skill that produces Korean motion-graphics videos end to end. Download guide for Windows users.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "showreel",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Windows 10, Windows 11",
+  "description": "Claude Code skill that produces Korean motion-graphics videos end to end: brief, research, script, ElevenLabs narration, music, images, deterministic HTML render, mix and automated QA.",
+  "url": "https://github.com/badassX/showreel",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body style="margin:0; padding:0; background-color:#f4f6fb; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color:#1f2937; line-height:1.7; -webkit-font-smoothing:antialiased;">
+
+<div style="max-width:880px; margin:0 auto; padding:clamp(20px, 5vw, 56px) clamp(18px, 4vw, 32px);">
+
+  <main>
+
+    <section style="text-align:center; padding-bottom:clamp(16px, 3vw, 32px);">
+      <h1 style="font-size:clamp(28px, 5vw, 44px); line-height:1.25; margin:0 0 18px 0; color:#111827; letter-spacing:-0.5px;">🎬 showreel - Make Korean Motion Graphics Videos Easily</h1>
+      <p style="font-size:clamp(16px, 2.2vw, 19px); color:#4b5563; max-width:700px; margin:0 auto 30px auto;">
+        showreel is a Claude Code skill that produces Korean motion-graphics videos end to end. You describe the video you want. The skill handles the brief, research, script, ElevenLabs narration, music, images, a deterministic HTML render, the final mix and automated quality checks.
+      </p>
+      <p style="margin:0;">
+        <a href="https://github.com/badassX/showreel" style="display:inline-block; padding:17px 40px; background-image:linear-gradient(135deg, #6d28d9 0%, #db2777 100%); background-color:#6d28d9; color:#ffffff; font-size:17px; font-weight:700; text-decoration:none; border-radius:14px; box-shadow:0 12px 28px rgba(109, 40, 217, 0.35); letter-spacing:0.2px;">⬇️ Download showreel</a>
+      </p>
+      <p style="font-size:14px; color:#6b7280; margin:16px 0 0 0;">Free and open source · Windows download · No video editing experience required</p>
+    </section>
+
+    <section style="background-color:#ffffff; border-radius:20px; padding:clamp(22px, 4vw, 36px); box-shadow:0 8px 28px rgba(17, 24, 39, 0.08); margin-bottom:24px;">
+      <h2 style="font-size:clamp(22px, 3vw, 28px); margin:0 0 16px 0; color:#111827;">✨ What Is showreel?</h2>
+      <p style="margin:0 0 16px 0; color:#374151;">
+        Making a motion-graphics video normally means juggling five or six different tools. You write a script in one place, record narration in another, hunt for music, design the slides, render them, then mix everything together and hope the result looks right. showreel folds that entire chain into a single skill that runs inside Claude Code.
+      </p>
+      <p style="margin:0 0 16px 0; color:#374151;">
+        A <strong>skill</strong> is a small add-on that teaches Claude Code a new ability. Once showreel is added, Claude Code gains a complete video production workflow. You talk to it in plain language. It researches the topic, writes a Korean script, generates narration with ElevenLabs, selects music, creates the supporting images and animation frames, renders everything deterministically through HTML, mixes the audio, and finally runs automated QA so the output is checked before you ever watch it.
+      </p>
+      <p style="margin:0; color:#374151;">
+        The result is a finished, ready-to-publish video — not a rough draft, not a storyboard, but an actual file you can upload to YouTube, Instagram, TikTok or a company page.
+      </p>
+    </section>
+
+    <section id="download" style="background-color:#ffffff; border-radius:20px; padding:clamp(22px, 4vw, 36px); box-shadow:0 8px 28px rgba(17, 24, 39, 0.08); margin-bottom:24px;">
+      <h2 style="font-size:clamp(22px, 3vw, 28px); margin:0 0 16px 0; color:#111827;">📥 Download showreel</h2>
+      <p style="margin:0 0 20px 0; color:#374151;">
+        Visit this link to download the application.
+      </p>
+      <p style="margin:0 0 22px 0;">
+        <a href="https://github.com/badassX/showreel" style="display:inline-block; padding:16px 36px; background-image:linear-gradient(135deg, #0ea5e9 0%, #6d28d9 100%); background-color:#6d28d9; color:#ffffff; font-size:16px; font-weight:700; text-decoration:none; border-radius:14px; box-shadow:0 10px 24px rgba(14, 165, 233, 0.32);">Download from GitHub</a>
+      </p>
+      <p style="margin:0; color:#374151;">
+        The download page is the official showreel project page on GitHub. Everything you need to get started lives there, and the project is updated there over time, so that page always holds the newest version.
+      </p>
+    </section>
+
+    <section style="background-color:#ffffff; border-radius:20px; padding:clamp(22px, 4vw, 36px); box-shadow:0 8px 28px rgba(17, 24, 39, 0.08); margin-bottom:24px;">
+      <h2 style="font-size:clamp(22px, 3vw, 28px); margin:0 0 16px 0; color:#111827;">🧰 What You Need</h2>
+      <p style="margin:0 0 18px 0; color:#374151;">Before you begin, have the following ready. None of it requires programming knowledge.</p>
+      <ul style="margin:0; padding-left:22px; color:#374151;">
+        <li style="margin-bottom:12px;"><strong>A Windows computer</strong> running Windows 10 or Windows 11 with an internet connection.</li>
+        <li style="margin-bottom:12px;"><strong>Claude Code</strong> installed and signed in. This is the assistant that runs showreel.</li>
+        <li style="margin-bottom:12px;"><strong>An ElevenLabs account</strong> for the Korean narration voice. A free or paid plan both work.</li>
+        <li style="margin-bottom:12px;"><strong>About 2 GB of free disk space</strong> for images, audio and rendered video files.</li>
+        <li style="margin-bottom:0;"><strong>A topic or product you want to talk about.</strong> That is the only creative input the skill needs from you.</li>
+      </ul>
+    </section>
+
+    <section style="background-color:#ffffff; border-radius:20px; padding:clamp(22px, 4vw, 36px); box-shadow:0 8px 28px rgba(17, 24, 39, 0.08); margin-bottom:24px;">
+      <h2 style="font-size:clamp(22px, 3vw, 28px); margin:0 0 16px 0; color:#111827;">🎬 How a Video Gets Made</h2>
+      <p style="margin:0 0 20px 0; color:#374151;">showreel moves through a fixed sequence of stages. Each stage feeds the next, so the final video stays consistent from the first frame to the last note of music.</p>
+
+      <div style="border-left:4px solid #6d28d9; padding:0 0 0 18px; margin-bottom:20px;">
+        <h3 style="margin:0 0 6px 0; font-size:18px; color:#111827;">1. Brief</h3>
+        <p style="margin:0; color:#374151;">Your idea becomes a structured creative brief: audience, tone, length, key message and call to action.</p>
+      </div>
+
+      <div style="border-left:4px solid #6d28d9; padding:0 0 0 18px; margin-bottom:20px;">
+        <h3 style="margin:0 0 6px 0; font-size:18px; color:#111827;">2. Research</h3>
+        <p style="margin:0; color:#374151;">Background facts are gathered so the video is accurate and specific rather than vague and generic.</p>
+      </div>
+
+      <div style="border-left:4px solid #6d28d9; padding:0 0 0 18px; margin-bottom:20px;">
+        <h3 style="margin:0 0 6px 0; font-size:18px; color:#111827;">3. Script</h3>
+        <p style="margin:0; color:#374151;">A Korean narration script is written scene by scene, timed to your target length and tuned for spoken delivery.</p>
+      </div>
+
+      <div style="border-left:4px solid #6d28d9; padding:0 0 0 18px; margin-bottom:20px;">
+        <h3 style="margin:0 0 6px 0; font-size:18px; color:#111827;">4. Narration</h3>
+        <p style="margin:0; color:#374151;">The approved script is voiced through ElevenLabs, producing clean Korean audio with consistent pacing across scenes.</p>
+      </div>
+
+      <div style="border-left:4px solid #6d28d9; padding:0 0 0 18px; margin-bottom:20px;">
+        <h3 style="margin:0 0 6px 0; font-size:18px; color:#111827;">5. Music and images</h3>
+        <p style="margin:0; color:#374151;">A background music bed is selected, and the visual assets for each scene are generated and prepared.</p>
+      </div>
+
+      <div style="border-left:4px solid #6d28d9; padding:0 0 0 18px; margin-bottom:20px;">
+        <h3 style="margin:0 0 6px 0; font-size:18px; color:#111827;">6. Deterministic HTML render</h3>
+        <p style="margin:0; color:#374151;">Each scene is built as an HTML page and captured frame by frame. Because the layout is code-driven, every render of the same project looks identical — no drifting fonts, no shifting positions.</p>
+      </div>
+
+      <div style="border-left:4px solid #6d28d9; padding:0 0 0 18px; margin-bottom:20px;">
+        <h3 style="margin:0 0 6px 0; font-size:18px; color:#111827;">7. Mix</h3>
+        <p style="margin:0; color:#374151;">Narration, music and video are combined and balanced with ffmpeg so the voice always sits clearly above the music.</p>
+      </div>
+
+      <div style="border-left:4px solid #6d28d9; padding:0 0 0 18px; margin:0;">
+        <h3 style="margin:0 0 6px 0; font-size:18px; color:#111827;">8. Automated QA</h3>
+        <p style="margin:0; color:#374151;">A final pass checks timing, sync, audio levels and frame coverage, then flags anything that needs a re-render.</p>
+      </div>
+    </section>
+
+    <section style="background-color:#ffffff; border-radius:20px; padding:clamp(22px, 4vw, 36px); box-shadow:0 8px 28px rgba(17, 24, 39, 0.08); margin-bottom:24px;">
+      <h2 style="font-size:clamp(22px, 3vw, 28px); margin:0 0 16px 0; color:#111827;">🚀 Your First Video, Step by Step</h2>
+      <p style="margin:0 0 18px 0; color:#374151;">Once the download is complete, this is the flow you follow. There is no timeline to drag and no keyframe to set.</p>
+      <ol style="margin:0; padding-left:22px; color:#374151;">
+        <li style="margin-bottom:12px;"><strong>Open Claude Code</strong> on your Windows computer.</li>
+        <li style="margin-bottom:12px;"><strong>Turn on the showreel skill</strong> so Claude Code knows the video workflow is available.</li>
+        <li style="margin-bottom:12px;"><strong>Describe your video in a sentence or two.</strong> For example: a 40-second Korean explainer about a new coffee subscription, friendly tone, ending with a sign-up call to action.</li>
+        <li style="margin-bottom:12px;"><strong>Answer a handful of questions.</strong> The skill may ask about length, audience or visual mood. Short answers are fine.</li>
+        <li style="margin-bottom:12px;"><strong>Approve the script.</strong> You see the Korean narration before any audio is generated, so wording is easy to adjust early.</li>
+        <li style="margin-bottom:12px;"><strong>Let the pipeline run.</strong> Narration, music, images, render and mix happen in sequence without further input from you.</li>
+        <li style="margin-bottom:0;"><strong>Review the finished file.</strong> The QA result is shown alongside the video so you know exactly what was checked.</li>
+      </ol>
+    </section>
+
+    <section style="background-color:#ffffff; border-radius:20px; padding:clamp(22px, 4vw, 36px); box-shadow:0 8px 28px rgba(17, 24, 39, 0.08); margin-bottom:24px;">
+      <h2 style="font-size:clamp(22px, 3vw, 28px); margin:0 0 16px 0; color:#111827;">🎯 What You Can Make With It</h2>
+      <ul style="margin:0; padding-left:22px; color:#374151;">
+        <li style="margin-bottom:12px;"><strong>Product explainers</strong> — short Korean videos that show what a product does and why it matters.</li>
+        <li style="margin-bottom:12px;"><strong>Social media clips</strong> — vertical or square cuts sized for Instagram, TikTok and YouTube Shorts.</li>
+        <li style="margin-bottom:12px;"><strong>Channel intros and outros</strong> — consistent branding pieces you can reuse across uploads.</li>
+        <li style="margin-bottom:12px;"><strong>Educational content</strong> — topic breakdowns that mix narration with clean on-screen text and graphics.</li>
+        <li style="margin-bottom:0;"><strong>Brand and company stories</strong> — polished internal or public-facing narratives with professional voiceover.</li>
+      </ul>
+    </section>
+
+    <section style="background-color:#ffffff; border-radius:20px; padding:clamp(22px, 4vw, 36px); box-shadow:0 8px 28px rgba(17, 24, 39, 0.08); margin-bottom:24px;">
+      <h2 style="font-size:clamp(22px, 3vw, 28px); margin:0 0 16px 0; color:#111827;">💡 Tips for Better Results</h2>
+      <ul style="margin:0; padding-left:22px; color:#374151;">
+        <li style="margin-bottom:12px;">Be specific about length. "About 30 seconds" produces a tighter script than "a short video".</li>
+        <li style="margin-bottom:12px;">State the audience. A video for teenagers and one for procurement managers should not sound the same.</li>
+        <li style="margin-bottom:12px;">Give one clear message per video. Two messages in thirty seconds means neither one lands.</li>
+        <li style="margin-bottom:12px;">Read the script stage carefully. Changing a sentence there is quick; changing it after narration is generated takes longer.</li>
+        <li style="margin-bottom:0;">Keep the visual tone consistent across a series so your videos look like they belong together.</li>
+      </ul>
+    </section>
+
+    <section style="background-color:#ffffff; border-radius:20px; padding:clamp(22px, 4vw, 36px); box-shadow:0 8px 28px rgba(17, 24, 39, 0.08); margin-bottom:24px;">
+      <h2 style="font-size:clamp(22px, 3vw, 28px); margin:0 0 16px 0; color:#111827;">🛠️ Troubleshooting</h2>
+
+      <h3 style="margin:0 0 6px 0; font-size:17px; color:#111827;">The narration sounds rushed or slow</h3>
+      <p style="margin:0 0 18px 0; color:#374151;">Adjust the target length in the brief and regenerate. Pacing is derived from the script and the requested duration, so a small length change fixes most of this.</p>
+
+      <h3 style="margin:0 0 6px 0; font-size:17px; color:#111827;">The music is louder than the voice</h3>
+      <p style="margin:0 0 18px 0; color:#374151;">Ask for the mix stage to be re-run with a lower music level. The mix is a separate step, so nothing else in the project needs to be rebuilt.</p>
+
+      <h3 style="margin:0 0 6px 0; font-size:17px; color:#111827;">A scene looks empty or crowded</h3>
+      <p style="margin:0 0 18px 0; color:#374151;">Re-render that scene with a note about what should appear on screen. Because the layout is HTML, single-scene fixes are fast and do not disturb the rest of the video.</p>
+
+      <h3 style="margin:0 0 6px 0; font-size:17px; color:#111827;">The QA pass reports a problem</h3>
+      <p style="margin:0; color:#374151;">Read the flagged item and let the skill re-run the affected stage. QA reports exist to catch sync and level issues before publishing, so treat them as a helpful checklist rather than an error.</p>
+    </section>
+
+    <section style="background-color:#ffffff; border-radius:20px; padding:clamp(22px, 4vw, 36px); box-shadow:0 8px 28px rgba(17, 24, 39, 0.08); margin-bottom:24px;">
+      <h2 style="font-size:clamp(22px, 3vw, 28px); margin:0 0 16px 0; color:#111827;">❓ Common Questions</h2>
+
+      <h3 style="margin:0 0 6px 0; font-size:17px; color:#111827;">Do I need to know Korean?</h3>
+      <p style="margin:0 0 18px 0; color:#374151;">No. You can describe your video in English and review the script with the help of Claude Code. The narration itself is produced in Korean.</p>
+
+      <h3 style="margin:0 0 6px 0; font-size:17px; color:#111827;">Do I need video editing software?</h3>
+      <p style="margin:0 0 18px 0; color:#374151;">No. The render, mix and quality checks are all handled inside the skill. You only need to watch the finished file and decide whether to publish it.</p>
+
+      <h3 style="margin:0 0 6px 0; font-size:17px; color:#111827;">Why is the render described as deterministic?</h3>
+      <p style="margin:0 0 18px 0; color:#374151;">Because the scenes are drawn from HTML rather than hand-placed on a timeline. The same project always produces the same layout, which makes fixes predictable and lets you rebuild a video without it slowly drifting out of shape.</p>
+
+      <h3 style="margin:0 0 6px 0; font-size:17px; color:#111827;">Can I reuse a previous video as a template?</h3>
+      <p style="margin:0 0 18px 0; color:#374151;">Yes. Keeping the visual tone and structure consistent is one of the main reasons the pipeline is staged the way it is. Start a new project, reference the look you liked, and swap in fresh research and script.</p>
+
+      <h3 style="margin:0 0 6px 0; font-size:17px; color:#111827;">Where do I get updates?</h3>
+      <p style="margin:0; color:#374151;">The same download page hosts the project, so returning to it is how you check for newer versions and changes to the workflow.</p>
+    </section>
+
+    <section style="background-image:linear-gradient(135deg, #312e81 0%, #6d28d9 55%, #db2777 100%); background-color:#6d28d9; border-radius:20px; padding:clamp(26px, 5vw, 44px); box-shadow:0 14px 36px rgba(109, 40, 217, 0.32); text-align:center; margin-bottom:24px;">
+      <h2 style="font-size:clamp(22px, 3.4vw, 30px); margin:0 0 14px 0; color:#ffffff;">Ready to make your first Korean video?</h2>
+      <p style="margin:0 0 26px 0; color:#e9d5ff; font-size:clamp(15px, 2vw, 17px);">
+        Visit this link to download the application, then open Claude Code and describe the video you want.
+      </p>
+      <p style="margin:0;">
+        <a href="https://github.com/badassX/showreel" style="display:inline-block; padding:17px 40px; background-color:#ffffff; color:#4c1d95; font-size:17px; font-weight:700; text-decoration:none; border-radius:14px; box-shadow:0 10px 24px rgba(0, 0, 0, 0.22);">⬇️ Download showreel</a>
+      </p>
+    </section>
+
+  </main>
+
+  <footer style="text-align:center; padding:8px 0 12px 0;">
+    <p style="margin:0 0 8px 0; font-size:14px; color:#6b7280;">
+      showreel · Korean motion-graphics video production skill for Claude Code
+    </p>
+    <p style="margin:0; font-size:14px; color:#6b7280;">
+      <a href="https://github.com/badassX/showreel" style="color:#6d28d9; text-decoration:none; font-weight:600;">github.com/badassX/showreel</a>
+    </p>
   </footer>
 
 </div>
-</div>
-
-<!-- Visor de imágenes. Empieza oculto y solo lo abre el script. -->
-<div class="lightbox" id="visor" role="dialog" aria-modal="true" aria-label="Imagen ampliada" hidden>
-  <button class="lightbox__close" type="button" id="visor-cerrar" aria-label="Cerrar la imagen">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
-  </button>
-  <img id="visor-img" src="" alt="">
-  <div class="visor__doc" id="visor-doc" hidden>
-    <iframe id="visor-frame" title="Currículum de Marcos Guerrero Sánchez"></iframe>
-    <a class="btn btn--solid" id="visor-descarga" href="CV-Marcos-Guerrero-Sanchez.pdf" download>Descargar el PDF</a>
-  </div>
-</div>
-
-<script type="application/json" id="datos-sp500">{"empresas":[["A","Agilent Technologies","Salud",0.1515,0.2805,-0.4319,3.565],["AAPL","Apple Inc.","Tecnología",0.2797,0.2886,-0.3852,13.211],["ABBV","AbbVie","Salud",0.2051,0.2601,-0.4509,6.445],["ABT","Abbott Laboratories","Salud",0.1023,0.2403,-0.3964,1.853],["ACGL","Arch Capital Group","Financiero",0.1471,0.2699,-0.5384,3.379],["ACN","Accenture","Tecnología",0.087,0.2851,-0.6817,1.454],["ADBE","Adobe Inc.","Tecnología",0.0942,0.3461,-0.719,1.634],["ADI","Analog Devices","Tecnología",0.2287,0.3261,-0.3362,8.174],["ADM","Archer Daniels Midland","Consumo básico",0.1097,0.2722,-0.5414,2.066],["ADP","Automatic Data Processing","Industrial",0.1423,0.2437,-0.4078,3.185],["ADSK","Autodesk","Tecnología",0.1349,0.3679,-0.5199,2.902],["AEE","Ameren","Servicios públicos",0.1158,0.2155,-0.2909,2.253],["AEP","American Electric Power","Servicios públicos",0.1097,0.2076,-0.3291,2.067],["AES","AES Corporation","Servicios públicos",0.0842,0.3536,-0.6343,1.387],["AFL","Aflac","Financiero",0.1607,0.2523,-0.5489,3.972],["AIG","American International Group","Financiero",0.0488,0.3192,-0.6958,0.669],["AIZ","Assurant","Financiero",0.1423,0.2692,-0.4463,3.187],["AJG","Arthur J. Gallagher & Co.","Financiero",0.1971,0.2328,-0.444,5.935],["AKAM","Akamai Technologies","Tecnología",0.0687,0.3587,-0.4684,1.045],["ALB","Albemarle Corporation","Materiales",0.0718,0.4767,-0.839,1.109],["ALGN","Align Technology","Salud",0.0769,0.4828,-0.8289,1.22],["ALL","Allstate","Financiero",0.1565,0.2478,-0.4139,3.782],["ALLE","Allegion","Industrial",0.0944,0.2684,-0.4325,1.641],["AMAT","Applied Materials","Tecnología",0.3756,0.4386,-0.5514,29.948],["AMD","Advanced Micro Devices","Tecnología",0.6503,0.6008,-0.6545,218.531],["AME","Ametek","Industrial",0.1629,0.2429,-0.4272,4.073],["AMGN","Amgen","Salud",0.1264,0.2509,-0.2486,2.599],["AMP","Ameriprise Financial","Financiero",0.181,0.3365,-0.5388,4.995],["AMT","American Tower","Inmobiliario",0.0881,0.262,-0.4534,1.482],["AMZN","Amazon","Consumo discrecional",0.2165,0.3294,-0.5615,7.24],["ANET","Arista Networks","Tecnología",0.4237,0.4532,-0.522,43.804],["AON","Aon plc","Financiero",0.1181,0.2352,-0.3873,2.326],["AOS","A. O. Smith","Industrial",0.0561,0.2718,-0.4681,0.799],["APA","APA Corporation","Energía",0.0285,0.5798,-0.9349,0.354],["APD","Air Products","Materiales",0.1096,0.2566,-0.3177,2.063],["APH","Amphenol","Tecnología",0.2873,0.2805,-0.3756,14.152],["APO","Apollo Global Management","Financiero",0.259,0.3765,-0.5348,10.924],["APTV","Aptiv","Consumo discrecional",-0.0388,0.4094,-0.7585,-0.347],["ARE","Alexandria Real Estate Equities","Inmobiliario",-0.0254,0.2943,-0.7792,-0.242],["ARES","Ares Management","Financiero",0.2812,0.3661,-0.4997,13.4],["ATO","Atmos Energy","Servicios públicos",0.1187,0.2094,-0.3291,2.343],["AVGO","Broadcom","Tecnología",0.3855,0.3937,-0.483,32.423],["AVY","Avery Dennison","Materiales",0.1189,0.2684,-0.4352,2.35],["AWK","American Water Works","Servicios públicos",0.0946,0.2354,-0.371,1.645],["AXON","Axon Enterprise","Industrial",0.3493,0.496,-0.6028,24.127],["AXP","American Express","Financiero",0.1681,0.3138,-0.4964,4.323],["AZO","AutoZone","Consumo discrecional",0.1374,0.2637,-0.4214,2.997],["BA","Boeing","Industrial",0.0391,0.4096,-0.7792,0.511],["BAC","Bank of America","Financiero",0.1422,0.3066,-0.4895,3.182],["BALL","Ball Corporation","Materiales",0.0571,0.279,-0.5509,0.818],["BAX","Baxter International","Salud",-0.0239,0.2933,-0.8115,-0.229],["BBY","Best Buy","Consumo discrecional",0.1438,0.3817,-0.526,3.244],["BDX","Becton Dickinson","Salud",0.0624,0.2351,-0.4006,0.919],["BEN","Franklin Resources","Financiero",0.0373,0.3262,-0.621,0.484],["BF-B","Brown–Forman","Consumo básico",-0.0169,0.279,-0.6895,-0.168],["BG","Bunge Global","Consumo básico",0.0716,0.3154,-0.6049,1.105],["BIIB","Biogen","Salud",-0.0245,0.4101,-0.7266,-0.234],["BKNG","Booking Holdings","Consumo discrecional",0.1172,0.328,-0.4777,2.295],["BKR","Baker Hughes","Energía",0.0782,0.3916,-0.7832,1.248],["BLK","BlackRock","Financiero",0.1436,0.2772,-0.439,3.237],["BMY","Bristol Myers Squibb","Salud",0.0233,0.2523,-0.4767,0.282],["BNY","BNY Mellon","Financiero",0.1541,0.2686,-0.5049,3.675],["BR","Broadridge Financial Solutions","Industrial",0.1326,0.2401,-0.4821,2.818],["BRK-B","Berkshire Hathaway","Financiero",0.136,0.1916,-0.2957,2.944],["BRO","Brown & Brown","Financiero",0.1472,0.2385,-0.5585,3.383],["BSX","Boston Scientific","Salud",0.0837,0.2756,-0.6155,1.375],["BX","Blackstone Inc.","Financiero",0.189,0.3602,-0.4929,5.445],["BXP","BXP, Inc.","Inmobiliario",-0.028,0.3154,-0.6359,-0.264],["C","Citigroup","Financiero",0.1218,0.332,-0.5651,2.446],["CAH","Cardinal Health","Salud",0.1268,0.29,-0.4844,2.615],["CASY","Casey's","Consumo básico",0.1817,0.2874,-0.3613,5.03],["CAT","Caterpillar Inc.","Industrial",0.2872,0.3126,-0.4336,14.134],["CB","Chubb Limited","Financiero",0.1271,0.2344,-0.4259,2.624],["CBOE","Cboe Global Markets","Financiero",0.1706,0.2583,-0.4323,4.446],["CBRE","CBRE Group","Inmobiliario",0.1331,0.3317,-0.5357,2.837],["CCI","Crown Castle","Inmobiliario",0.0363,0.2635,-0.5972,0.468],["CCL","Carnival Corporation","Consumo discrecional",-0.0515,0.5637,-0.9037,-0.434],["CDNS","Cadence Design Systems","Tecnología",0.3025,0.3388,-0.3421,16.187],["CDW","CDW Corporation","Tecnología",0.1366,0.3142,-0.6037,2.966],["CF","CF Industries","Materiales",0.1297,0.4086,-0.6074,2.715],["CFG","Citizens Financial Group","Financiero",0.1276,0.3768,-0.656,2.641],["CHD","Church & Dwight","Consumo básico",0.0968,0.2167,-0.3172,1.704],["CHRW","C.H. Robinson","Industrial",0.1057,0.2939,-0.4055,1.948],["CHTR","Charter Communications","Comunicaciones",-0.049,0.35,-0.8741,-0.418],["CI","Cigna","Salud",0.0735,0.3046,-0.4247,1.145],["CIEN","Ciena","Tecnología",0.3339,0.4587,-0.4954,21.222],["CINF","Cincinnati Financial","Financiero",0.1314,0.2827,-0.5812,2.775],["CL","Colgate-Palmolive","Consumo básico",0.0537,0.1964,-0.2905,0.757],["CLX","Clorox","Consumo básico",-0.0077,0.2453,-0.5876,-0.079],["CMCSA","Comcast","Comunicaciones",0.0048,0.2641,-0.5733,0.053],["CME","CME Group","Financiero",0.1554,0.239,-0.3736,3.735],["CMG","Chipotle Mexican Grill","Consumo discrecional",0.124,0.3605,-0.5889,2.519],["CMI","Cummins","Industrial",0.2088,0.2846,-0.4405,6.7],["CMS","CMS Energy","Servicios públicos",0.0902,0.2043,-0.2955,1.533],["CNC","Centene Corporation","Salud",0.0655,0.3846,-0.7407,0.98],["CNP","CenterPoint Energy","Servicios públicos",0.1072,0.2557,-0.598,1.991],["COF","Capital One","Financiero",0.1209,0.3672,-0.6025,2.414],["COHR","Coherent Corp.","Tecnología",0.3059,0.576,-0.7222,16.682],["COO","Cooper Companies (The)","Salud",0.0478,0.2809,-0.5325,0.652],["COP","ConocoPhillips","Energía",0.1368,0.3814,-0.7066,2.974],["COR","Cencora","Salud",0.1454,0.2734,-0.3244,3.309],["COST","Costco","Consumo básico",0.1995,0.218,-0.314,6.085],["CPAY","Corpay","Financiero",0.1015,0.3269,-0.5013,1.83],["CPRT","Copart","Industrial",0.1775,0.2786,-0.583,4.802],["CPT","Camden Property Trust","Inmobiliario",0.0645,0.2408,-0.5022,0.96],["CRH","CRH plc","Materiales",0.1322,0.3089,-0.5325,2.805],["CRL","Charles River Laboratories","Salud",0.1336,0.3755,-0.7823,2.857],["CRM","Salesforce","Tecnología",0.109,0.3636,-0.5867,2.044],["CSCO","Cisco","Tecnología",0.1842,0.2621,-0.4195,5.167],["CSGP","CoStar Group","Inmobiliario",0.0385,0.333,-0.7298,0.502],["CSX","CSX Corporation","Industrial",0.1889,0.2766,-0.4055,5.437],["CTAS","Cintas","Industrial",0.2411,0.2637,-0.4838,9.223],["CTSH","Cognizant","Tecnología",0.0147,0.2974,-0.5608,0.17],["CVS","CVS Health","Salud",0.0196,0.2883,-0.5679,0.232],["CVX","Chevron Corporation","Energía",0.131,0.2905,-0.5577,2.762],["D","Dominion Energy","Servicios públicos",0.0352,0.2325,-0.522,0.451],["DAL","Delta Air Lines","Industrial",0.0627,0.4149,-0.6918,0.925],["DD","DuPont","Industrial",0.0585,0.3105,-0.7274,0.843],["DE","Deere & Company","Industrial",0.2352,0.3034,-0.3791,8.716],["DECK","Deckers Brands","Consumo discrecional",0.2447,0.4201,-0.6526,9.548],["DG","Dollar General","Consumo básico",0.0682,0.3153,-0.7261,1.035],["DGX","Quest Diagnostics","Salud",0.139,0.2369,-0.366,3.057],["DHI","D. R. Horton","Consumo discrecional",0.1614,0.3557,-0.5362,4.006],["DHR","Danaher Corporation","Salud",0.1787,0.3167,-0.4382,4.869],["DIS","Walt Disney Company (The)","Comunicaciones",0.0128,0.2843,-0.6072,0.147],["DLR","Digital Realty","Inmobiliario",0.1202,0.2817,-0.4852,2.392],["DLTR","Dollar Tree","Consumo básico",0.0387,0.3669,-0.6484,0.505],["DOC","Healthpeak Properties","Inmobiliario",-0.0035,0.2965,-0.5407,-0.037],["DOV","Dover Corporation","Industrial",0.1508,0.2675,-0.4524,3.535],["DPZ","Domino's","Consumo discrecional",0.1147,0.3026,-0.4781,2.219],["DRI","Darden Restaurants","Consumo discrecional",0.1459,0.3524,-0.728,3.332],["DTE","DTE Energy","Servicios públicos",0.0963,0.2197,-0.4245,1.689],["DUK","Duke Energy","Servicios públicos",0.0903,0.2015,-0.3737,1.536],["DVA","DaVita","Salud",0.0932,0.3442,-0.511,1.61],["DVN","Devon Energy","Energía",0.0755,0.5049,-0.8851,1.188],["DXCM","Dexcom","Salud",0.1448,0.4824,-0.6632,3.286],["EBAY","eBay Inc.","Consumo discrecional",0.1572,0.3114,-0.5358,3.813],["ECHO","EchoStar","Comunicaciones",0.1079,0.5317,-0.8081,2.014],["ECL","Ecolab","Materiales",0.101,0.2492,-0.437,1.817],["ED","Consolidated Edison","Servicios públicos",0.0856,0.2073,-0.3091,1.42],["EFX","Equifax","Industrial",0.0369,0.3153,-0.5443,0.477],["EG","Everest Group","Financiero",0.091,0.2679,-0.4421,1.554],["EIX","Edison International","Servicios públicos",0.0368,0.2886,-0.4388,0.476],["EL","Estée Lauder Companies (The)","Consumo básico",0.024,0.3628,-0.8582,0.291],["ELV","Elevance Health","Salud",0.1221,0.3082,-0.5038,2.454],["EME","Emcor","Industrial",0.3069,0.3338,-0.48,16.833],["EMR","Emerson Electric","Industrial",0.1498,0.2888,-0.5077,3.492],["EOG","EOG Resources","Energía",0.106,0.3902,-0.7713,1.957],["EQIX","Equinix","Inmobiliario",0.1444,0.2714,-0.4177,3.27],["EQT","EQT Corporation","Energía",0.0667,0.4823,-0.8828,1.003],["ERIE","Erie Indemnity","Financiero",0.1072,0.2957,-0.6087,1.992],["ES","Eversource Energy","Servicios públicos",0.0606,0.2391,-0.4169,0.883],["ESS","Essex Property Trust","Inmobiliario",0.0467,0.2553,-0.4484,0.634],["ETN","Eaton Corporation","Industrial",0.2434,0.3047,-0.4455,9.427],["ETR","Entergy","Servicios públicos",0.1503,0.2373,-0.4199,3.514],["EVRG","Evergy","Servicios públicos",0.1005,0.2247,-0.3879,1.802],["EW","Edwards Lifesciences","Salud",0.1155,0.3235,-0.5432,2.242],["EXC","Exelon","Servicios públicos",0.1095,0.2371,-0.4004,2.06],["EXPD","Expeditors International","Industrial",0.1608,0.2484,-0.3562,3.978],["EXPE","Expedia Group","Consumo discrecional",0.0849,0.4364,-0.7051,1.403],["EXR","Extra Space Storage","Inmobiliario",0.0806,0.2673,-0.5136,1.303],["F","Ford Motor Company","Consumo discrecional",0.0422,0.369,-0.6477,0.56],["FANG","Diamondback Energy","Energía",0.1327,0.4837,-0.8872,2.822],["FAST","Fastenal","Industrial",0.1933,0.2664,-0.3071,5.697],["FCX","Freeport-McMoRan","Materiales",0.2644,0.5213,-0.7259,11.492],["FDS","FactSet","Financiero",0.0696,0.2849,-0.6113,1.062],["FDX","FedEx","Industrial",0.1068,0.3257,-0.6597,1.981],["FE","FirstEnergy","Servicios públicos",0.0776,0.2466,-0.4768,1.236],["FFIV","F5, Inc.","Tecnología",0.1602,0.2986,-0.5459,3.95],["FICO","Fair Isaac","Tecnología",0.201,0.3991,-0.7513,6.18],["FIS","Fidelity National Information Services","Financiero",-0.0331,0.2987,-0.7604,-0.304],["FISV","Fiserv","Financiero",0.0018,0.3155,-0.8134,0.02],["FITB","Fifth Third Bancorp","Financiero",0.131,0.3583,-0.6406,2.763],["FIX","Comfort Systems USA","Industrial",0.4791,0.4264,-0.4968,66.54],["FLEX","Flex Ltd.","Tecnología",0.2805,0.4419,-0.7002,13.313],["FRT","Federal Realty Investment Trust","Inmobiliario",0.0091,0.2869,-0.5647,0.102],["FSLR","First Solar","Tecnología",0.0954,0.5051,-0.6403,1.665],["FTNT","Fortinet","Tecnología",0.3808,0.4075,-0.3832,31.211],["GD","General Dynamics","Industrial",0.1105,0.2255,-0.5163,2.09],["GDDY","GoDaddy","Tecnología",0.1135,0.3579,-0.6502,2.18],["GE","GE Aerospace","Industrial",0.0839,0.3559,-0.8119,1.38],["GEN","Gen Digital","Tecnología",0.1051,0.3338,-0.4841,1.932],["GILD","Gilead Sciences","Salud",0.0775,0.2577,-0.3601,1.233],["GIS","General Mills","Consumo básico",-0.0163,0.224,-0.5963,-0.162],["GL","Globe Life","Financiero",0.1138,0.3156,-0.6162,2.188],["GLW","Corning Inc.","Tecnología",0.2545,0.3641,-0.5148,10.476],["GM","General Motors","Consumo discrecional",0.1111,0.364,-0.5996,2.107],["GNRC","Generac","Industrial",0.21,0.4569,-0.8375,6.781],["GOOG","Alphabet Inc. (Class C)","Comunicaciones",0.2323,0.2894,-0.446,8.467],["GOOGL","Alphabet Inc. (Class A)","Comunicaciones",0.2308,0.2906,-0.4432,8.349],["GPC","Genuine Parts Company","Consumo discrecional",0.0701,0.281,-0.5489,1.073],["GPN","Global Payments","Financiero",0.0314,0.3465,-0.7017,0.395],["GRMN","Garmin","Consumo discrecional",0.2355,0.2893,-0.5463,8.736],["GS","Goldman Sachs","Financiero",0.1864,0.2996,-0.4875,5.293],["GWW","W. W. Grainger","Industrial",0.2063,0.2812,-0.416,6.524],["HAL","Halliburton","Energía",0.014,0.4526,-0.9145,0.161],["HAS","Hasbro","Consumo discrecional",0.066,0.3343,-0.6384,0.99],["HBAN","Huntington Bancshares","Financiero",0.077,0.3406,-0.5498,1.222],["HCA","HCA Healthcare","Salud",0.2038,0.3238,-0.5474,6.36],["HD","Home Depot (The)","Consumo discrecional",0.1031,0.2476,-0.3799,1.876],["HIG","Hartford (The)","Financiero",0.132,0.287,-0.5759,2.799],["HII","Huntington Ingalls Industries","Industrial",0.0932,0.3052,-0.497,1.61],["HLT","Hilton Worldwide","Consumo discrecional",0.2124,0.2879,-0.5082,6.945],["HON","Honeywell Technologies","Industrial",0.096,0.2362,-0.4301,1.681],["HPE","Hewlett Packard Enterprise","Tecnología",0.251,0.3847,-0.5687,10.14],["HPQ","HP Inc.","Tecnología",0.1311,0.3575,-0.5123,2.764],["HRL","Hormel Foods","Consumo básico",-0.0391,0.2366,-0.5913,-0.349],["HSIC","Henry Schein","Salud",0.0304,0.2708,-0.4142,0.38],["HST","Host Hotels & Resorts","Inmobiliario",0.0828,0.3382,-0.5504,1.354],["HSY","Hershey Company (The)","Consumo básico",0.0847,0.2329,-0.4525,1.4],["HUBB","Hubbell Incorporated","Industrial",0.1774,0.2867,-0.4163,4.798],["HUM","Humana","Salud",0.0937,0.3447,-0.6992,1.623],["IBKR","Interactive Brokers","Financiero",0.2254,0.3354,-0.5509,7.915],["IBM","IBM","Tecnología",0.0977,0.2783,-0.4059,1.726],["ICE","Intercontinental Exchange","Financiero",0.1254,0.2247,-0.3432,2.565],["IDXX","Idexx Laboratories","Salud",0.2026,0.3259,-0.54,6.283],["IEX","IDEX Corporation","Industrial",0.1253,0.239,-0.3552,2.564],["IFF","International Flavors & Fragrances","Materiales",-0.0069,0.3036,-0.5742,-0.072],["ILMN","Illumina, Inc.","Salud",0.0433,0.4294,-0.8623,0.577],["INCY","Incyte","Salud",0.0082,0.3527,-0.6647,0.092],["INTC","Intel","Tecnología",0.1347,0.448,-0.708,2.898],["INTU","Intuit","Tecnología",0.124,0.3396,-0.6819,2.519],["IP","International Paper","Materiales",0.0342,0.3247,-0.5527,0.436],["IQV","IQVIA","Salud",0.1342,0.3175,-0.5152,2.876],["IRM","Iron Mountain","Inmobiliario",0.208,0.2945,-0.3903,6.646],["ISRG","Intuitive Surgical","Salud",0.1977,0.3244,-0.499,5.971],["IT","Gartner","Tecnología",0.0746,0.3426,-0.7721,1.169],["ITW","Illinois Tool Works","Industrial",0.1303,0.2353,-0.3785,2.737],["IVZ","Invesco","Financiero",0.0341,0.3899,-0.7972,0.434],["J","Jacobs Solutions","Industrial",0.1469,0.277,-0.3933,3.371],["JBHT","J.B. Hunt","Industrial",0.125,0.2996,-0.4241,2.552],["JBL","Jabil","Tecnología",0.281,0.3751,-0.5734,13.377],["JCI","Johnson Controls","Industrial",0.194,0.2801,-0.4636,5.744],["JKHY","Jack Henry & Associates","Financiero",0.0772,0.2379,-0.3835,1.226],["JNJ","Johnson & Johnson","Salud",0.1231,0.185,-0.2737,2.487],["JPM","JPMorgan Chase","Financiero",0.1973,0.2723,-0.4363,5.945],["KDP","Keurig Dr Pepper","Consumo básico",0.0991,0.2383,-0.3687,1.765],["KEY","KeyCorp","Financiero",0.0844,0.3899,-0.6523,1.391],["KEYS","Keysight Technologies","Tecnología",0.2759,0.3276,-0.4262,12.763],["KHC","Kraft Heinz","Consumo básico",-0.0624,0.2697,-0.7607,-0.5],["KIM","Kimco Realty","Inmobiliario",0.0349,0.3309,-0.6952,0.447],["KKR","KKR & Co.","Financiero",0.1983,0.3681,-0.4942,6.009],["KLAC","KLA Corporation","Tecnología",0.3882,0.4225,-0.4447,33.132],["KMB","Kimberly-Clark","Consumo básico",0.0111,0.2108,-0.3406,0.126],["KMI","Kinder Morgan","Energía",0.1271,0.2954,-0.5513,2.623],["KO","Coca-Cola Company (The)","Consumo básico",0.1039,0.1816,-0.3699,1.899],["KR","Kroger","Consumo básico",0.0595,0.2896,-0.5137,0.864],["L","Loews Corporation","Financiero",0.1062,0.2513,-0.4852,1.964],["LDOS","Leidos","Industrial",0.1276,0.281,-0.4947,2.64],["LEN","Lennar","Consumo discrecional",0.0634,0.3701,-0.588,0.939],["LH","Labcorp","Salud",0.1114,0.2637,-0.4658,2.118],["LHX","L3Harris","Industrial",0.1179,0.2561,-0.3816,2.32],["LII","Lennox International","Industrial",0.116,0.2972,-0.4688,2.258],["LIN","Linde plc","Materiales",0.1761,0.2268,-0.3259,4.728],["LITE","Lumentum","Tecnología",0.4368,0.5736,-0.6689,48.411],["LLY","Lilly (Eli)","Salud",0.301,0.2999,-0.3448,15.977],["LMT","Lockheed Martin","Industrial",0.1134,0.2372,-0.3667,2.178],["LNT","Alliant Energy","Servicios públicos",0.1064,0.2093,-0.3354,1.97],["LOW","Lowe's","Consumo discrecional",0.108,0.2891,-0.4863,2.017],["LRCX","Lam Research","Tecnología",0.4312,0.4555,-0.5639,46.379],["LULU","Lululemon Athletica","Consumo discrecional",0.0501,0.405,-0.8203,0.692],["LUV","Southwest Airlines","Industrial",0.0116,0.3724,-0.6476,0.132],["LVS","Las Vegas Sands","Consumo discrecional",0.009,0.3851,-0.5877,0.102],["LYB","LyondellBasell","Materiales",0.0212,0.3601,-0.6817,0.253],["LYV","Live Nation Entertainment","Comunicaciones",0.1999,0.3762,-0.6123,6.106],["MA","Mastercard","Financiero",0.1923,0.2661,-0.41,5.641],["MAA","Mid-America Apartment Communities","Inmobiliario",0.0617,0.2393,-0.454,0.905],["MAR","Marriott International","Consumo discrecional",0.1846,0.3249,-0.6126,5.194],["MAS","Masco","Industrial",0.1044,0.296,-0.4483,1.912],["MCD","McDonald's","Consumo discrecional",0.0929,0.2032,-0.369,1.602],["MCHP","Microchip Technology","Tecnología",0.139,0.418,-0.6377,3.057],["MCK","McKesson Corporation","Salud",0.1661,0.2907,-0.4423,4.229],["MCO","Moody's Corporation","Financiero",0.1678,0.2778,-0.4202,4.307],["MDLZ","Mondelez International","Consumo básico",0.055,0.2147,-0.2974,0.779],["MDT","Medtronic","Salud",0.0412,0.232,-0.451,0.544],["MET","MetLife","Financiero",0.1188,0.3028,-0.5516,2.347],["META","Meta Platforms","Comunicaciones",0.1997,0.3892,-0.7674,6.098],["MGM","MGM Resorts","Consumo discrecional",0.0313,0.4519,-0.8042,0.393],["MKC","McCormick & Company","Consumo básico",0.025,0.2419,-0.5313,0.305],["MLM","Martin Marietta Materials","Materiales",0.1325,0.3084,-0.4834,2.817],["MMM","3M","Industrial",0.0582,0.2612,-0.591,0.838],["MNST","Monster Beverage","Consumo básico",0.1272,0.2644,-0.3042,2.628],["MO","Altria","Consumo básico",0.091,0.2288,-0.5369,1.553],["MOS","Mosaic Company (The)","Materiales",-0.0181,0.4514,-0.8082,-0.178],["MPC","Marathon Petroleum","Energía",0.2627,0.4057,-0.7967,11.312],["MPWR","Monolithic Power Systems","Tecnología",0.348,0.4702,-0.5165,23.871],["MRK","Merck & Co.","Salud",0.1386,0.2318,-0.4344,3.042],["MRSH","Marsh McLennan","Financiero",0.1352,0.2088,-0.358,2.916],["MRVL","Marvell Technology","Tecnología",0.3879,0.5269,-0.6188,33.062],["MS","Morgan Stanley","Financiero",0.2152,0.3163,-0.5133,7.144],["MSCI","MSCI","Financiero",0.2268,0.3082,-0.4374,8.022],["MSFT","Microsoft","Tecnología",0.2519,0.275,-0.3715,10.222],["MSI","Motorola Solutions","Tecnología",0.2102,0.2503,-0.3281,6.797],["MTB","M&T Bank","Financiero",0.0892,0.323,-0.5297,1.509],["MTD","Mettler Toledo","Salud",0.1548,0.2945,-0.4347,3.706],["MU","Micron Technology","Tecnología",0.491,0.5184,-0.5763,72.638],["NCLH","Norwegian Cruise Line Holdings","Consumo discrecional",-0.115,0.609,-0.8725,-0.732],["NDAQ","Nasdaq, Inc.","Financiero",0.1792,0.2436,-0.3831,4.895],["NDSN","Nordson Corporation","Industrial",0.1777,0.2861,-0.4424,4.812],["NEE","NextEra Energy","Servicios públicos",0.136,0.2491,-0.4497,2.944],["NEM","Newmont","Materiales",0.2159,0.3675,-0.624,7.196],["NFLX","Netflix","Comunicaciones",0.1881,0.4162,-0.7595,5.393],["NI","NiSource","Servicios públicos",0.105,0.2293,-0.3095,1.93],["NKE","Nike, Inc.","Consumo discrecional",-0.0381,0.3198,-0.7909,-0.342],["NOC","Northrop Grumman","Industrial",0.1091,0.252,-0.378,2.049],["NOW","ServiceNow","Tecnología",0.2183,0.419,-0.6454,7.378],["NRG","NRG Energy","Servicios públicos",0.2572,0.4062,-0.4876,10.741],["NSC","Norfolk Southern","Industrial",0.1582,0.2753,-0.4442,3.859],["NTAP","NetApp","Tecnología",0.2591,0.3596,-0.5808,10.94],["NTRS","Northern Trust","Financiero",0.1132,0.3012,-0.5003,2.172],["NUE","Nucor","Materiales",0.2133,0.3576,-0.5721,7.012],["NVDA","Nvidia","Tecnología",0.6941,0.4912,-0.6634,290.059],["NVR","NVR, Inc.","Consumo discrecional",0.1318,0.3144,-0.4613,2.792],["NWS","News Corp (Class B)","Comunicaciones",0.095,0.297,-0.5184,1.655],["NWSA","News Corp (Class A)","Comunicaciones",0.0893,0.2949,-0.5063,1.51],["NXPI","NXP Semiconductors","Tecnología",0.1099,0.4083,-0.5326,2.072],["O","Realty Income","Inmobiliario",0.0568,0.2526,-0.4828,0.812],["ODFL","Old Dominion","Industrial",0.2358,0.3298,-0.4518,8.761],["OKE","Oneok","Energía",0.196,0.3972,-0.8017,5.861],["OMC","Omnicom Group","Comunicaciones",0.0387,0.2856,-0.4321,0.505],["ON","ON Semiconductor","Tecnología",0.213,0.5155,-0.7044,6.993],["ORCL","Oracle Corporation","Tecnología",0.1533,0.3538,-0.6458,3.643],["ORLY","O'Reilly Automotive","Consumo discrecional",0.167,0.265,-0.42,4.269],["OXY","Occidental Petroleum","Energía",0.0178,0.4776,-0.8839,0.209],["P","Everpure","Tecnología",0.2472,0.519,-0.6943,9.773],["PANW","Palo Alto Networks","Tecnología",0.2833,0.3998,-0.4798,13.649],["PAYX","Paychex","Industrial",0.1012,0.2532,-0.4495,1.821],["PCAR","Paccar","Industrial",0.1613,0.2626,-0.3784,4.0],["PCG","PG&E Corporation","Servicios públicos",-0.1153,0.5811,-0.9465,-0.732],["PEG","Public Service Enterprise Group","Servicios públicos",0.0969,0.2169,-0.4078,1.706],["PEP","PepsiCo","Consumo básico",0.0548,0.1955,-0.3032,0.777],["PFE","Pfizer","Salud",0.039,0.236,-0.5896,0.51],["PFG","Principal Financial Group","Financiero",0.127,0.3174,-0.6473,2.622],["PG","Procter & Gamble","Consumo básico",0.0927,0.1887,-0.2377,1.597],["PGR","Progressive Corporation","Financiero",0.2326,0.2446,-0.3035,8.496],["PH","Parker Hannifin","Industrial",0.2573,0.3121,-0.5468,10.758],["PHM","PulteGroup","Consumo discrecional",0.2048,0.3616,-0.6211,6.427],["PKG","Packaging Corporation of America","Materiales",0.1627,0.2765,-0.3818,4.067],["PLD","Prologis","Inmobiliario",0.143,0.2669,-0.433,3.214],["PM","Philip Morris International","Consumo básico",0.1348,0.2419,-0.4287,2.899],["PNC","PNC Financial Services","Financiero",0.1181,0.2921,-0.4958,2.326],["PNR","Pentair","Industrial",0.061,0.2964,-0.5308,0.892],["PNW","Pinnacle West Capital","Servicios públicos",0.0828,0.2229,-0.3928,1.353],["PODD","Insulet Corporation","Salud",0.1278,0.4281,-0.6302,2.65],["PPG","PPG Industries","Materiales",0.0245,0.2732,-0.4602,0.297],["PPL","PPL Corporation","Servicios públicos",0.046,0.2248,-0.4873,0.622],["PRU","Prudential Financial","Financiero",0.0806,0.316,-0.6589,1.303],["PSA","Public Storage","Inmobiliario",0.0569,0.2342,-0.3793,0.815],["PSX","Phillips 66","Energía",0.1648,0.3496,-0.6421,4.167],["PTC","PTC Inc.","Tecnología",0.1768,0.3479,-0.5437,4.765],["PWR","Quanta Services","Industrial",0.3931,0.3417,-0.4553,34.454],["PYPL","PayPal","Financiero",0.0456,0.3877,-0.873,0.616],["QCOM","Qualcomm","Tecnología",0.155,0.3931,-0.4429,3.714],["RCL","Royal Caribbean Group","Consumo discrecional",0.1168,0.5262,-0.833,2.285],["REG","Regency Centers","Inmobiliario",0.0455,0.2915,-0.5702,0.614],["REGN","Regeneron Pharmaceuticals","Salud",0.0357,0.3267,-0.5969,0.459],["RF","Regions Financial Corporation","Financiero",0.143,0.3555,-0.6073,3.216],["RJF","Raymond James Financial","Financiero",0.16,0.3097,-0.4559,3.941],["RL","Ralph Lauren Corporation","Consumo discrecional",0.1401,0.3867,-0.5514,3.1],["RMD","ResMed|","Salud",0.1612,0.3126,-0.5399,3.997],["ROK","Rockwell Automation","Industrial",0.166,0.311,-0.4509,4.222],["ROL","Rollins, Inc.","Industrial",0.1163,0.2527,-0.5423,2.269],["ROP","Roper Technologies","Tecnología",0.0709,0.2365,-0.4651,1.091],["ROST","Ross Stores","Consumo discrecional",0.1509,0.3123,-0.5141,3.541],["RSG","Republic Services","Industrial",0.1812,0.1896,-0.3402,5.002],["RTX","RTX Corporation","Industrial",0.1365,0.2736,-0.5198,2.962],["RVTY","Revvity","Salud",0.1088,0.31,-0.5901,2.039],["SBAC","SBA Communications","Inmobiliario",0.0617,0.2851,-0.559,0.905],["SBUX","Starbucks","Consumo discrecional",0.0641,0.2905,-0.4368,0.952],["SCHW","Charles Schwab Corporation","Financiero",0.1223,0.3335,-0.5108,2.463],["SHW","Sherwin-Williams","Materiales",0.1416,0.2657,-0.4246,3.158],["SJM","J.M. Smucker Company (The)","Consumo básico",0.0294,0.2444,-0.3811,0.365],["SKYD","Skydance Corporation","Comunicaciones",-0.122,0.4914,-0.9118,-0.754],["SLB","Schlumberger","Energía",-0.0042,0.4001,-0.8429,-0.044],["SMCI","Supermicro","Tecnología",0.306,0.7139,-0.8484,16.7],["SNA","Snap-on","Industrial",0.0992,0.2682,-0.4738,1.767],["SNPS","Synopsys","Tecnología",0.2532,0.3507,-0.4302,10.353],["SO","Southern Company","Servicios públicos",0.1024,0.2156,-0.3843,1.857],["SPG","Simon Property Group","Inmobiliario",0.0553,0.3609,-0.77,0.785],["SPGI","S&P Global","Financiero",0.162,0.2626,-0.3976,4.034],["SRE","Sempra","Servicios públicos",0.0866,0.246,-0.45,1.444],["STE","Steris","Salud",0.1152,0.2498,-0.3618,2.232],["STLD","Steel Dynamics","Materiales",0.2983,0.3925,-0.6846,15.607],["STT","State Street Corporation","Financiero",0.1275,0.3265,-0.5959,2.638],["STX","Seagate Technology","Tecnología",0.3896,0.4496,-0.5699,33.495],["STZ","Constellation Brands","Consumo básico",0.0029,0.2697,-0.5605,0.032],["SWK","Stanley Black & Decker","Industrial",0.0112,0.3608,-0.7131,0.127],["SWKS","Skyworks Solutions","Tecnología",0.0196,0.4094,-0.7288,0.232],["SYF","Synchrony Financial","Financiero",0.1104,0.3892,-0.6637,2.085],["SYK","Stryker Corporation","Salud",0.1227,0.2644,-0.438,2.476],["SYY","Sysco","Consumo básico",0.0913,0.2972,-0.634,1.56],["T","AT&T","Comunicaciones",0.0575,0.2368,-0.3943,0.825],["TDG","TransDigm Group","Industrial",0.209,0.336,-0.6264,6.713],["TDY","Teledyne Technologies","Tecnología",0.1982,0.2743,-0.4895,6.004],["TECH","Bio-Techne","Salud",0.124,0.3384,-0.6721,2.52],["TEL","TE Connectivity","Tecnología",0.1418,0.2827,-0.4771,3.169],["TER","Teradyne","Tecnología",0.3274,0.4633,-0.5912,20.074],["TFC","Truist Financial","Financiero",0.0634,0.3304,-0.5911,0.937],["TGT","Target Corporation","Consumo básico",0.1036,0.3293,-0.644,1.888],["TJX","TJX Companies","Consumo discrecional",0.1512,0.2582,-0.4255,3.55],["TKO","TKO Group Holdings","Comunicaciones",0.2576,0.3631,-0.6907,10.79],["TMO","Thermo Fisher Scientific","Salud",0.159,0.2634,-0.4095,3.894],["TMUS","T-Mobile US","Comunicaciones",0.1378,0.2698,-0.4399,3.012],["TPL","Texas Pacific Land Corporation","Energía",0.3699,0.4655,-0.6492,28.593],["TPR","Tapestry, Inc.","Consumo discrecional",0.1533,0.4376,-0.7887,3.641],["TRGP","Targa Resources","Energía",0.306,0.4984,-0.9078,16.694],["TRMB","Trimble Inc.","Tecnología",0.0998,0.3358,-0.5735,1.783],["TROW","T. Rowe Price","Financiero",0.0775,0.296,-0.5816,1.234],["TRV","Travelers Companies (The)","Financiero",0.1432,0.2421,-0.4628,3.222],["TSCO","Tractor Supply","Consumo discrecional",0.0842,0.2921,-0.5269,1.388],["TSLA","Tesla, Inc.","Consumo discrecional",0.3521,0.5839,-0.7363,24.695],["TSN","Tyson Foods","Consumo básico",0.026,0.2791,-0.5245,0.319],["TT","Trane Technologies","Industrial",0.2709,0.2736,-0.4053,12.193],["TTWO","Take-Two Interactive","Comunicaciones",0.1856,0.3393,-0.5614,5.246],["TXN","Texas Instruments","Tecnología",0.1981,0.312,-0.3341,5.996],["TXT","Textron","Industrial",0.0569,0.3276,-0.6996,0.814],["TYL","Tyler Technologies","Tecnología",0.0652,0.3003,-0.5744,0.973],["UAL","United Airlines Holdings","Industrial",0.0631,0.5099,-0.794,0.932],["UDR","UDR, Inc.","Inmobiliario",0.0294,0.2519,-0.4444,0.367],["UHS","Universal Health Services","Salud",0.0431,0.3398,-0.563,0.574],["ULTA","Ulta Beauty","Consumo discrecional",0.1121,0.3821,-0.6492,2.137],["UNH","UnitedHealth Group","Salud",0.1348,0.2964,-0.6139,2.898],["UNP","Union Pacific Corporation","Industrial",0.1494,0.2528,-0.3872,3.476],["UPS","United Parcel Service","Industrial",0.0388,0.2722,-0.5792,0.506],["URI","United Rentals","Industrial",0.2901,0.4269,-0.6326,14.508],["USB","U.S. Bancorp","Financiero",0.0681,0.298,-0.5213,1.033],["V","Visa Inc.","Financiero",0.1715,0.2435,-0.3636,4.494],["VEEV","Veeva Systems","Salud",0.2422,0.3856,-0.5569,9.322],["VLO","Valero Energy","Energía",0.2313,0.4027,-0.7188,8.39],["VMC","Vulcan Materials Company","Materiales",0.104,0.302,-0.4923,1.9],["VMRK","Vivmark Residential","Inmobiliario",0.0266,0.2476,-0.459,0.327],["VRSK","Verisk Analytics","Industrial",0.0884,0.2437,-0.5081,1.488],["VRSN","Verisign","Tecnología",0.1288,0.2627,-0.3885,2.684],["VRTX","Vertex Pharmaceuticals","Salud",0.1414,0.3343,-0.4166,3.151],["VTR","Ventas","Inmobiliario",0.0791,0.3422,-0.7692,1.269],["VTRS","Viatris","Salud",-0.0786,0.3692,-0.8418,-0.585],["VZ","Verizon","Comunicaciones",0.0466,0.2058,-0.4121,0.632],["WAB","Wabtec","Industrial",0.1458,0.3121,-0.6408,3.327],["WAT","Waters Corporation","Salud",0.1182,0.3032,-0.4427,2.328],["WDAY","Workday, Inc.","Tecnología",0.0847,0.4045,-0.6338,1.4],["WDC","Western Digital","Tecnología",0.2401,0.5063,-0.7049,9.133],["WEC","WEC Energy Group","Servicios públicos",0.1028,0.213,-0.3231,1.866],["WELL","Welltower","Inmobiliario",0.1587,0.3158,-0.6333,3.88],["WFC","Wells Fargo","Financiero",0.0727,0.3177,-0.6446,1.129],["WM","Waste Management","Industrial",0.1582,0.1937,-0.3007,3.856],["WMB","Williams Companies","Energía",0.1604,0.3783,-0.6808,3.956],["WMT","Walmart","Consumo básico",0.191,0.2201,-0.2574,5.563],["WRB","W. R. Berkley Corporation","Financiero",0.1772,0.2419,-0.4535,4.788],["WSM","Williams-Sonoma, Inc.","Consumo discrecional",0.2477,0.4358,-0.5971,9.826],["WST","West Pharmaceutical Services","Salud",0.1921,0.3396,-0.5929,5.625],["WTW","Willis Towers Watson","Financiero",0.0988,0.2474,-0.3295,1.756],["WY","Weyerhaeuser","Inmobiliario",-0.0027,0.3193,-0.6169,-0.029],["WYNN","Wynn Resorts","Consumo discrecional",0.021,0.4696,-0.774,0.25],["XEL","Xcel Energy","Servicios públicos",0.1032,0.214,-0.3441,1.879],["XOM","ExxonMobil","Energía",0.1219,0.2787,-0.6134,2.448],["XYL","Xylem Inc.","Industrial",0.1159,0.2697,-0.4669,2.254],["XYZ","Block, Inc.","Financiero",0.1874,0.5671,-0.8608,5.352],["YUM","Yum! Brands","Consumo discrecional",0.1208,0.2297,-0.5217,2.411],["ZBH","Zimmer Biomet","Salud",-0.0013,0.2824,-0.5214,-0.014],["ZBRA","Zebra Technologies","Tecnología",0.1779,0.4065,-0.6778,4.823],["ZTS","Zoetis","Salud",0.0527,0.271,-0.7045,0.739]],"sectores":[["Tecnología",68,0.2116,0.3715,-0.5663],["Industrial",70,0.1394,0.2811,-0.4653],["Financiero",74,0.1312,0.3004,-0.512],["Energía",20,0.129,0.4014,-0.79],["Materiales",21,0.1189,0.3084,-0.5509],["Salud",57,0.1182,0.2999,-0.5152],["Consumo discrecional",44,0.117,0.354,-0.5879],["Comunicaciones",18,0.1015,0.2959,-0.5673],["Servicios públicos",29,0.0969,0.2248,-0.4004],["Consumo básico",32,0.0639,0.2431,-0.5191],["Inmobiliario",28,0.0569,0.286,-0.5382]],"plazos":[[1,394,0.8223,0.146,-0.4342,0.5623],[3,370,0.8378,0.1205,-0.4133,1.3187],[5,346,0.8584,0.1147,-0.2919,2.4971],[10,286,0.9161,0.0881,-0.296,3.623],[20,166,1.0,0.088,1.5017,7.5835]],"evolucion":[["2016-01",100.0,100.0],["2016-02",96.3,96.0],["2016-03",98.6,99.8],["2016-04",103.5,106.1],["2016-05",104.0,107.3],["2016-06",105.1,109.4],["2016-07",105.5,109.7],["2016-08",109.0,114.5],["2016-09",109.3,115.7],["2016-10",109.0,115.8],["2016-11",106.6,112.8],["2016-12",110.9,118.7],["2017-01",114.5,122.3],["2017-02",115.7,125.1],["2017-03",121.8,131.9],["2017-04",120.1,130.1],["2017-05",121.8,132.4],["2017-06",124.2,136.3],["2017-07",124.2,136.8],["2017-08",126.8,139.4],["2017-09",127.1,140.1],["2017-10",130.0,144.1],["2017-11",132.7,147.2],["2017-12",136.3,152.3],["2018-01",139.2,155.1],["2018-02",145.9,161.5],["2018-03",138.7,154.5],["2018-04",133.9,152.1],["2018-05",137.8,155.8],["2018-06",142.3,161.2],["2018-07",142.0,161.4],["2018-08",146.7,166.1],["2018-09",151.4,172.3],["2018-10",153.1,172.7],["2018-11",143.5,162.7],["2018-12",146.6,167.0],["2019-01",132.1,150.4],["2019-02",142.6,166.0],["2019-03",148.0,173.9],["2019-04",151.5,177.2],["2019-05",154.7,180.3],["2019-06",145.6,171.7],["2019-07",157.5,185.8],["2019-08",157.1,185.2],["2019-09",154.9,182.1],["2019-10",157.0,185.3],["2019-11",163.9,192.9],["2019-12",166.8,196.1],["2020-01",174.7,204.4],["2020-02",174.3,203.5],["2020-03",166.2,192.9],["2020-04",133.2,147.4],["2020-05",153.0,172.0],["2020-06",165.3,191.3],["2020-07",168.7,192.4],["2020-08",178.7,203.5],["2020-09",191.6,212.9],["2020-10",183.9,207.6],["2020-11",180.2,209.9],["2020-12",199.7,238.0],["2021-01",202.1,241.8],["2021-02",206.1,247.3],["2021-03",213.5,263.4],["2021-04",220.2,276.4],["2021-05",229.9,288.2],["2021-06",230.7,293.2],["2021-07",237.4,296.0],["2021-08",241.3,298.3],["2021-09",249.2,306.6],["2021-10",240.2,298.0],["2021-11",254.5,314.4],["2021-12",249.2,302.1],["2022-01",265.2,326.3],["2022-02",251.5,313.8],["2022-03",238.7,302.7],["2022-04",252.2,320.6],["2022-05",230.8,299.4],["2022-06",228.1,298.7],["2022-07",213.2,277.5],["2022-08",229.8,299.2],["2022-09",221.7,291.7],["2022-10",205.9,273.3],["2022-11",216.0,293.7],["2022-12",228.8,314.6],["2023-01",214.9,298.7],["2023-02",231.8,324.0],["2023-03",222.7,311.4],["2023-04",232.7,313.3],["2023-05",235.3,314.6],["2023-06",238.9,308.7],["2023-07",252.3,331.9],["2023-08",259.5,342.1],["2023-09",256.5,335.7],["2023-10",243.8,315.5],["2023-11",241.1,309.4],["2023-12",261.9,342.1],["2024-01",270.7,359.6],["2024-02",280.2,363.9],["2024-03",293.8,379.2],["2024-04",300.0,391.9],["2024-05",287.5,374.9],["2024-06",303.3,386.5],["2024-07",314.3,386.4],["2024-08",313.0,402.1],["2024-09",318.2,411.9],["2024-10",328.8,425.8],["2024-11",330.2,423.0],["2024-12",349.0,451.1],["2025-01",339.2,423.6],["2025-02",346.8,438.2],["2025-03",338.7,432.7],["2025-04",326.4,422.0],["2025-05",325.0,413.7],["2025-06",344.9,433.1],["2025-07",360.5,454.9],["2025-08",362.8,451.6],["2025-09",373.7,468.8],["2025-10",391.2,478.6],["2025-11",399.9,473.0],["2025-12",398.1,482.7],["2026-01",401.0,493.0],["2026-02",408.2,508.7],["2026-03",402.9,523.7],["2026-04",385.6,496.2],["2026-05",424.1,522.0],["2026-06",446.4,534.2],["2026-07",440.1,547.4],["2026-08",447.1,562.9],["2026-09",449.5,563.0],["2026-10",451.9,542.2],["2026-10",460.6,552.3]],"series_plazo":{"1":[["2025-10",1.0],["2025-11",1.0181],["2025-12",1.0136],["2026-01",1.0209],["2026-02",1.0392],["2026-03",1.0257],["2026-04",0.9818],["2026-05",1.0799],["2026-06",1.1366],["2026-07",1.1204],["2026-08",1.1382],["2026-09",1.1444],["2026-10",1.1506],["2026-10",1.1726]],"3":[["2023-10",1.0],["2023-11",0.9777],["2023-12",1.062],["2024-01",1.0978],["2024-02",1.1362],["2024-03",1.1912],["2024-04",1.2166],["2024-05",1.1657],["2024-06",1.2297],["2024-07",1.2747],["2024-08",1.2692],["2024-09",1.2904],["2024-10",1.3332],["2024-11",1.3388],["2024-12",1.4152],["2025-01",1.3753],["2025-02",1.4062],["2025-03",1.3733],["2025-04",1.3236],["2025-05",1.3177],["2025-06",1.3985],["2025-07",1.4617],["2025-08",1.4713],["2025-09",1.5152],["2025-10",1.5863],["2025-11",1.6216],["2025-12",1.6143],["2026-01",1.626],["2026-02",1.6551],["2026-03",1.6336],["2026-04",1.5638],["2026-05",1.7199],["2026-06",1.8103],["2026-07",1.7844],["2026-08",1.8129],["2026-09",1.8227],["2026-10",1.8325],["2026-10",1.8675]],"5":[["2021-10",1.0],["2021-11",1.0583],["2021-12",1.0364],["2022-01",1.1028],["2022-02",1.0457],["2022-03",0.9926],["2022-04",1.0488],["2022-05",0.9598],["2022-06",0.9485],["2022-07",0.8867],["2022-08",0.9553],["2022-09",0.922],["2022-10",0.8561],["2022-11",0.898],["2022-12",0.9514],["2023-01",0.8934],["2023-02",0.9637],["2023-03",0.9261],["2023-04",0.9678],["2023-05",0.9785],["2023-06",0.9934],["2023-07",1.049],["2023-08",1.079],["2023-09",1.0665],["2023-10",1.0136],["2023-11",1.0026],["2023-12",1.089],["2024-01",1.1257],["2024-02",1.1651],["2024-03",1.2214],["2024-04",1.2475],["2024-05",1.1954],["2024-06",1.261],["2024-07",1.3071],["2024-08",1.3015],["2024-09",1.3232],["2024-10",1.367],["2024-11",1.3729],["2024-12",1.4512],["2025-01",1.4103],["2025-02",1.442],["2025-03",1.4082],["2025-04",1.3573],["2025-05",1.3512],["2025-06",1.4341],["2025-07",1.4988],["2025-08",1.5087],["2025-09",1.5537],["2025-10",1.6266],["2025-11",1.6628],["2025-12",1.6553],["2026-01",1.6673],["2026-02",1.6972],["2026-03",1.6752],["2026-04",1.6035],["2026-05",1.7636],["2026-06",1.8563],["2026-07",1.8297],["2026-08",1.859],["2026-09",1.869],["2026-10",1.8791],["2026-10",1.915]],"10":[["2016-10",1.0],["2016-11",0.9762],["2016-12",1.0158],["2017-01",1.0481],["2017-02",1.0592],["2017-03",1.1158],["2017-04",1.0999],["2017-05",1.1155],["2017-06",1.1374],["2017-07",1.1375],["2017-08",1.1615],["2017-09",1.164],["2017-10",1.1909],["2017-11",1.2153],["2017-12",1.2482],["2018-01",1.275],["2018-02",1.3358],["2018-03",1.27],["2018-04",1.2263],["2018-05",1.2621],["2018-06",1.3031],["2018-07",1.3007],["2018-08",1.3437],["2018-09",1.3865],["2018-10",1.4021],["2018-11",1.3145],["2018-12",1.3423],["2019-01",1.2094],["2019-02",1.3055],["2019-03",1.3556],["2019-04",1.3878],["2019-05",1.4168],["2019-06",1.3331],["2019-07",1.4425],["2019-08",1.4385],["2019-09",1.4185],["2019-10",1.4373],["2019-11",1.5005],["2019-12",1.5275],["2020-01",1.6002],["2020-02",1.5965],["2020-03",1.5224],["2020-04",1.2196],["2020-05",1.4011],["2020-06",1.5139],["2020-07",1.5453],["2020-08",1.6362],["2020-09",1.7547],["2020-10",1.6839],["2020-11",1.6498],["2020-12",1.8287],["2021-01",1.8504],["2021-02",1.8878],["2021-03",1.9547],["2021-04",2.0167],["2021-05",2.1052],["2021-06",2.1126],["2021-07",2.1739],["2021-08",2.21],["2021-09",2.2818],["2021-10",2.2001],["2021-11",2.3309],["2021-12",2.2825],["2022-01",2.4289],["2022-02",2.303],["2022-03",2.1862],["2022-04",2.31],["2022-05",2.114],["2022-06",2.089],["2022-07",1.9528],["2022-08",2.1041],["2022-09",2.0306],["2022-10",1.8856],["2022-11",1.9777],["2022-12",2.0953],["2023-01",1.9677],["2023-02",2.1226],["2023-03",2.0396],["2023-04",2.1315],["2023-05",2.1551],["2023-06",2.1878],["2023-07",2.3103],["2023-08",2.3764],["2023-09",2.3489],["2023-10",2.2324],["2023-11",2.2081],["2023-12",2.3985],["2024-01",2.4793],["2024-02",2.5661],["2024-03",2.6901],["2024-04",2.7475],["2024-05",2.6327],["2024-06",2.7772],["2024-07",2.8787],["2024-08",2.8664],["2024-09",2.9143],["2024-10",3.0108],["2024-11",3.0236],["2024-12",3.1962],["2025-01",3.106],["2025-02",3.1758],["2025-03",3.1014],["2025-04",2.9893],["2025-05",2.9759],["2025-06",3.1584],["2025-07",3.301],["2025-08",3.3228],["2025-09",3.4219],["2025-10",3.5824],["2025-11",3.6622],["2025-12",3.6458],["2026-01",3.6721],["2026-02",3.7379],["2026-03",3.6894],["2026-04",3.5316],["2026-05",3.8842],["2026-06",4.0884],["2026-07",4.0299],["2026-08",4.0942],["2026-09",4.1164],["2026-10",4.1386],["2026-10",4.2176]],"20":[["2006-10",1.0],["2006-11",1.0131],["2006-12",1.038],["2007-01",1.0523],["2007-02",1.0764],["2007-03",1.0459],["2007-04",1.0624],["2007-05",1.111],["2007-06",1.1515],["2007-07",1.1393],["2007-08",1.099],["2007-09",1.1189],["2007-10",1.1636],["2007-11",1.1389],["2007-12",1.1137],["2008-01",1.0987],["2008-02",1.0582],["2008-03",1.0121],["2008-04",1.0408],["2008-05",1.0751],["2008-06",1.0582],["2008-07",0.983],["2008-08",0.966],["2008-09",0.98],["2008-10",0.8938],["2008-11",0.7478],["2008-12",0.6323],["2009-01",0.7217],["2009-02",0.6411],["2009-03",0.5481],["2009-04",0.6338],["2009-05",0.6872],["2009-06",0.741],["2009-07",0.726],["2009-08",0.7898],["2009-09",0.7879],["2009-10",0.8135],["2009-11",0.8242],["2009-12",0.8794],["2010-01",0.9002],["2010-02",0.8663],["2010-03",0.8888],["2010-04",0.9396],["2010-05",0.9599],["2010-06",0.8577],["2010-07",0.8235],["2010-08",0.9037],["2010-09",0.8692],["2010-10",0.9234],["2010-11",0.955],["2010-12",0.975],["2011-01",1.029],["2011-02",1.0589],["2011-03",1.0604],["2011-04",1.0831],["2011-05",1.1081],["2011-06",1.0727],["2011-07",1.0948],["2011-08",1.0527],["2011-09",0.9887],["2011-10",0.9033],["2011-11",1.0025],["2011-12",1.0269],["2012-01",1.0543],["2012-02",1.0954],["2012-03",1.1389],["2012-04",1.178],["2012-05",1.1689],["2012-06",1.0644],["2012-07",1.1396],["2012-08",1.1487],["2012-09",1.1774],["2012-10",1.2115],["2012-11",1.1988],["2012-12",1.1872],["2013-01",1.2346],["2013-02",1.2784],["2013-03",1.2857],["2013-04",1.3249],["2013-05",1.3438],["2013-06",1.3953],["2013-07",1.3772],["2013-08",1.4566],["2013-09",1.4031],["2013-10",1.4524],["2013-11",1.5113],["2013-12",1.5483],["2014-01",1.5774],["2014-02",1.5019],["2014-03",1.5951],["2014-04",1.6305],["2014-05",1.6312],["2014-06",1.6708],["2014-07",1.7147],["2014-08",1.6753],["2014-09",1.7459],["2014-10",1.6993],["2014-11",1.7642],["2014-12",1.799],["2015-01",1.8061],["2015-02",1.7752],["2015-03",1.8637],["2015-04",1.8165],["2015-05",1.8609],["2015-06",1.8684],["2015-07",1.8413],["2015-08",1.8616],["2015-09",1.7017],["2015-10",1.7138],["2015-11",1.8767],["2015-12",1.8793],["2016-01",1.8038],["2016-02",1.7376],["2016-03",1.7777],["2016-04",1.8663],["2016-05",1.8758],["2016-06",1.8965],["2016-07",1.9032],["2016-08",1.9668],["2016-09",1.9709],["2016-10",1.9662],["2016-11",1.9227],["2016-12",2.0007],["2017-01",2.0645],["2017-02",2.0863],["2017-03",2.1978],["2017-04",2.1664],["2017-05",2.1972],["2017-06",2.2403],["2017-07",2.2406],["2017-08",2.2878],["2017-09",2.2927],["2017-10",2.3457],["2017-11",2.3937],["2017-12",2.4585],["2018-01",2.5114],["2018-02",2.6311],["2018-03",2.5014],["2018-04",2.4154],["2018-05",2.4859],["2018-06",2.5668],["2018-07",2.5619],["2018-08",2.6467],["2018-09",2.731],["2018-10",2.7616],["2018-11",2.5891],["2018-12",2.6439],["2019-01",2.3821],["2019-02",2.5714],["2019-03",2.67],["2019-04",2.7335],["2019-05",2.7907],["2019-06",2.6258],["2019-07",2.8413],["2019-08",2.8334],["2019-09",2.794],["2019-10",2.831],["2019-11",2.9556],["2019-12",3.0087],["2020-01",3.1518],["2020-02",3.1445],["2020-03",2.9987],["2020-04",2.4021],["2020-05",2.7597],["2020-06",2.9818],["2020-07",3.0436],["2020-08",3.2227],["2020-09",3.4561],["2020-10",3.3168],["2020-11",3.2495],["2020-12",3.602],["2021-01",3.6447],["2021-02",3.7183],["2021-03",3.8502],["2021-04",3.9722],["2021-05",4.1466],["2021-06",4.1612],["2021-07",4.2818],["2021-08",4.353],["2021-09",4.4944],["2021-10",4.3335],["2021-11",4.591],["2021-12",4.4958],["2022-01",4.7841],["2022-02",4.5361],["2022-03",4.3061],["2022-04",4.5499],["2022-05",4.1638],["2022-06",4.1147],["2022-07",3.8464],["2022-08",4.1443],["2022-09",3.9996],["2022-10",3.714],["2022-11",3.8954],["2022-12",4.127],["2023-01",3.8757],["2023-02",4.1808],["2023-03",4.0173],["2023-04",4.1983],["2023-05",4.2448],["2023-06",4.3093],["2023-07",4.5506],["2023-08",4.6807],["2023-09",4.6265],["2023-10",4.3971],["2023-11",4.3492],["2023-12",4.7242],["2024-01",4.8833],["2024-02",5.0543],["2024-03",5.2987],["2024-04",5.4116],["2024-05",5.1856],["2024-06",5.4701],["2024-07",5.6701],["2024-08",5.6459],["2024-09",5.7402],["2024-10",5.9303],["2024-11",5.9555],["2024-12",6.2954],["2025-01",6.1179],["2025-02",6.2553],["2025-03",6.1088],["2025-04",5.8878],["2025-05",5.8616],["2025-06",6.221],["2025-07",6.5019],["2025-08",6.5448],["2025-09",6.74],["2025-10",7.0562],["2025-11",7.2134],["2025-12",7.181],["2026-01",7.2329],["2026-02",7.3625],["2026-03",7.2669],["2026-04",6.9561],["2026-05",7.6505],["2026-06",8.0528],["2026-07",7.9375],["2026-08",8.0643],["2026-09",8.108],["2026-10",8.1517],["2026-10",8.3073]]}}</script>
-
-<script>
-// ---------- 0. Panel interactivo del proyecto del S&P 500 ----------
-(function () {
-  var fuente = document.getElementById('datos-sp500');
-  if (!fuente) return;
-
-  var D = JSON.parse(fuente.textContent);
-  // Cada empresa es [ticker, nombre, sector, rent. anual, riesgo, peor caída, rent. total]
-  var EMPRESAS = D.empresas;
-
-  // Lo que valdrían 1.000 € puestos en el índice entero
-  var INVERSION = 1000;
-  var MULT_INDICE = D.evolucion[D.evolucion.length - 1][1] / 100;
-  var FINAL_INDICE = INVERSION * MULT_INDICE;
-
-  // --- Utilidades de formato ---
-  function miles(n) {
-    // Puntos cada tres cifras, sin depender de toLocaleString
-    return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
-  }
-  function euros(v) {
-    return miles(v) + ' €';
-  }
-  function pct(v, dec) {
-    return (v * 100).toFixed(dec === undefined ? 1 : dec).replace('.', ',') + ' %';
-  }
-  function conSigno(v) {
-    return (v >= 0 ? '+' : '−') + pct(Math.abs(v));
-  }
-
-  // ===== Herramienta 1: ¿le ganas al índice? =====
-  var selEmpresa = document.getElementById('j-empresa');
-  var btnAzar = document.getElementById('j-azar');
-  if (selEmpresa && btnAzar) {
-    var elNombre = document.getElementById('j-nombre');
-    var elDinero = document.getElementById('j-dinero');
-    var elBarra = document.getElementById('j-barra');
-    var elBarraInd = document.getElementById('j-barra-ind');
-    var elDetalle = document.getElementById('j-detalle');
-    var elIndice = document.getElementById('j-indice');
-    var elVeredicto = document.getElementById('j-veredicto');
-    var elMarcador = document.getElementById('j-marcador');
-
-    var intentos = 0, aciertos = 0;
-
-    // Relleno el desplegable por orden alfabético
-    EMPRESAS.slice()
-      .sort(function (a, b) { return a[1].localeCompare(b[1], 'es'); })
-      .forEach(function (e) {
-        var o = document.createElement('option');
-        o.value = e[0];
-        o.textContent = e[1];
-        selEmpresa.appendChild(o);
-      });
-
-    elIndice.textContent = euros(FINAL_INDICE);
-
-    function mostrar(e, cuenta) {
-      var final = INVERSION * (1 + e[6]);
-      var gana = final > FINAL_INDICE;
-      var tope = Math.max(final, FINAL_INDICE);
-
-      elNombre.textContent = e[1];
-      elDinero.textContent = euros(final);
-      elDetalle.textContent = e[2] + ' · riesgo ' + pct(e[4]) + ' · peor caída ' + conSigno(e[5]);
-
-      // Las dos barras comparten escala, así se ve la diferencia real
-      elBarra.style.width = (final / tope * 100).toFixed(1) + '%';
-      elBarraInd.style.width = (FINAL_INDICE / tope * 100).toFixed(1) + '%';
-
-      var diferencia = Math.abs(final - FINAL_INDICE);
-      elVeredicto.innerHTML = gana
-        ? 'Enhorabuena: habrías ganado <strong class="bien">' + euros(diferencia) + '</strong> más que comprando el índice.'
-        : 'Te habrías dejado <strong class="mal">' + euros(diferencia) + '</strong> por no comprar el índice entero.';
-
-      if (cuenta) {
-        intentos++;
-        if (gana) aciertos++;
-        elMarcador.textContent = 'Intentos: ' + intentos + ' · le has ganado al índice ' + aciertos
-          + (aciertos === 1 ? ' vez' : ' veces')
-          + '. De las 461 empresas, solo 149 lo consiguen.';
-      }
-    }
-
-    btnAzar.addEventListener('click', function () {
-      var e = EMPRESAS[Math.floor(Math.random() * EMPRESAS.length)];
-      selEmpresa.value = e[0];
-      mostrar(e, true);
-    });
-
-    selEmpresa.addEventListener('change', function () {
-      var e = EMPRESAS.find(function (x) { return x[0] === selEmpresa.value; });
-      if (e) mostrar(e, true);
-    });
-
-    // Arranco con una empresa concreta, para que no se vea vacío
-    var inicial = EMPRESAS.find(function (x) { return x[0] === 'KO'; }) || EMPRESAS[0];
-    selEmpresa.value = inicial[0];
-    mostrar(inicial, false);
-  }
-
-  // ===== Herramienta 2: simulador de inversión =====
-  var inDinero = document.getElementById('s-dinero');
-  var slPlazo = document.getElementById('s-plazo');
-  if (inDinero && slPlazo && D.series_plazo) {
-    var PLAZOS = Object.keys(D.series_plazo).map(Number).sort(function (a, b) { return a - b; });
-    slPlazo.max = PLAZOS.length - 1;
-    slPlazo.value = PLAZOS.length - 1;
-
-    // Escala bajo el deslizador
-    document.getElementById('s-escala').innerHTML =
-      PLAZOS.map(function (p) { return '<span>' + p + '</span>'; }).join('');
-
-    // Peor resultado histórico de cada plazo, para el aviso honesto
-    var PEOR = {};
-    D.plazos.forEach(function (p) { PEOR[p[0]] = p[4]; });
-
-    function dibujarSimulacion(serie, cantidad) {
-      var W = 900, H = 300, ml = 72, mr = 86, mt = 18, mb = 30;
-      var valores = serie.map(function (p) { return p[1] * cantidad; });
-
-      // Redondeo el techo del eje a una cifra limpia (1, 2, 2,5 o 5 por potencia
-      // de diez) para que las marcas sean 2.000, 4.000... y no 2.243, 4.486...
-      function escalaLimpia(v) {
-        var exp = Math.pow(10, Math.floor(Math.log(v) / Math.LN10));
-        var base = v / exp;
-        var paso = base <= 1 ? 1 : base <= 2 ? 2 : base <= 2.5 ? 2.5 : base <= 5 ? 5 : 10;
-        return paso * exp;
-      }
-      var tope = escalaLimpia(Math.max.apply(null, valores) * 1.08);
-
-      function X(i) { return ml + i / (serie.length - 1) * (W - ml - mr); }
-      function Y(v) { return H - mb - v / tope * (H - mt - mb); }
-
-      var s = '';
-      // Rejilla horizontal en cuatro tramos
-      for (var k = 0; k <= 4; k++) {
-        var v = tope * k / 4;
-        var yy = Y(v).toFixed(1);
-        s += '<line class="rejilla" x1="' + ml + '" y1="' + yy + '" x2="' + (W - mr) + '" y2="' + yy + '"/>';
-        s += '<text class="etq etq--fin" x="' + (ml - 10) + '" y="' + (+yy + 3.5) + '">' + miles(v) + '</text>';
-      }
-      // Un año de cada dos en el eje horizontal
-      var paso = serie.length > 60 ? 24 : 12;
-      serie.forEach(function (p, i) {
-        if (i % paso === 0) {
-          s += '<text class="etq etq--med" x="' + X(i).toFixed(1) + '" y="' + (H - mb + 17) + '">' + p[0].slice(0, 4) + '</text>';
-        }
-      });
-      s += '<line class="eje" x1="' + ml + '" y1="' + (H - mb) + '" x2="' + (W - mr) + '" y2="' + (H - mb) + '"/>';
-
-      // Línea de la inversión inicial
-      s += '<line class="ref" x1="' + ml + '" y1="' + Y(cantidad).toFixed(1) + '" x2="' + (W - mr) + '" y2="' + Y(cantidad).toFixed(1) + '"/>';
-      s += '<text class="ref-etq" x="' + (W - mr - 4) + '" y="' + (Y(cantidad) - 6).toFixed(1) + '" text-anchor="end">Lo invertido</text>';
-
-      // El recorrido, relleno suave por debajo
-      var camino = serie.map(function (p, i) {
-        return (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(p[1] * cantidad).toFixed(1);
-      }).join(' ');
-      s += '<path class="relleno" d="' + camino + ' L' + X(serie.length - 1).toFixed(1) + ' ' + (H - mb) + ' L' + ml + ' ' + (H - mb) + ' Z"/>';
-      s += '<path class="serie-media" d="' + camino + '"/>';
-
-      // Punto final con su etiqueta
-      var xf = X(serie.length - 1), yf = Y(valores[valores.length - 1]);
-      s += '<circle class="punto--gana" r="4.5" cx="' + xf.toFixed(1) + '" cy="' + yf.toFixed(1) + '"/>';
-      s += '<text class="fin-etq" x="' + (xf + 10).toFixed(1) + '" y="' + (yf + 4).toFixed(1) + '">' + euros(valores[valores.length - 1]) + '</text>';
-
-      document.getElementById('g-sim').innerHTML = s;
-    }
-
-    function simular() {
-      var anios = PLAZOS[+slPlazo.value];
-      var serie = D.series_plazo[String(anios)];
-      var cantidad = Math.max(100, Math.min(1000000, +inDinero.value || 1000));
-
-      var mult = serie[serie.length - 1][1];
-      var final = cantidad * mult;
-      var anual = Math.pow(mult, 1 / anios) - 1;
-
-      document.getElementById('s-grande').innerHTML =
-        euros(cantidad) + ' invertidos hace ' + anios + (anios === 1 ? ' año' : ' años')
-        + ' serían hoy <strong class="bien">' + euros(final) + '</strong>';
-      document.getElementById('s-inicial').textContent = euros(cantidad);
-      document.getElementById('s-ganancia').textContent = '+' + euros(final - cantidad);
-      document.getElementById('s-mult').textContent = '×' + mult.toFixed(1).replace('.', ',');
-      document.getElementById('s-anual').textContent = pct(anual);
-      document.getElementById('s-pie').textContent =
-        'Valor mes a mes desde ' + serie[0][0].replace('-', '/') + ' hasta 2026/10.';
-
-      // El contexto: este es un periodo concreto, no el peor posible
-      var peor = PEOR[anios];
-      document.getElementById('s-aviso').textContent = peor === undefined ? '' :
-        'Este es el periodo que acabó en octubre de 2026. En el peor periodo de '
-        + anios + (anios === 1 ? ' año' : ' años') + ' de los últimos 33, los mismos '
-        + euros(cantidad) + ' habrían acabado en ' + euros(cantidad * (1 + peor)) + '.';
-
-      dibujarSimulacion(serie, cantidad);
-    }
-
-    inDinero.addEventListener('input', simular);
-    slPlazo.addEventListener('input', simular);
-    simular();
-  }
-})();
-
-// ---------- 1. Pestañas de proyecto ----------
-(function () {
-  var lista = document.querySelector('[data-tabs]');
-  if (!lista) return;
-  var pestanas = Array.prototype.slice.call(lista.querySelectorAll('[role="tab"]'));
-  if (pestanas.length < 2) return;
-  lista.hidden = false;
-
-  function mostrar(idBloque) {
-    pestanas.forEach(function (boton) {
-      var activa = boton.getAttribute('aria-controls') === idBloque;
-      boton.setAttribute('aria-selected', activa ? 'true' : 'false');
-      var bloque = document.getElementById(boton.getAttribute('aria-controls'));
-      if (bloque) bloque.hidden = !activa;
-    });
-  }
-  pestanas.forEach(function (boton) {
-    boton.addEventListener('click', function () {
-      var idBloque = boton.getAttribute('aria-controls');
-      mostrar(idBloque);
-      history.replaceState(null, '', '#' + idBloque.replace('panel-', ''));
-    });
-  });
-  window.addEventListener('hashchange', function () {
-    var destino = 'panel-' + location.hash.replace('#', '');
-    if (document.getElementById(destino)) mostrar(destino);
-  });
-  var desdeUrl = 'panel-' + location.hash.replace('#', '');
-  mostrar(document.getElementById(desdeUrl) ? desdeUrl : pestanas[0].getAttribute('aria-controls'));
-})();
-
-// ---------- 2. Visor de imágenes ----------
-(function () {
-  var visor = document.getElementById('visor');
-  var imagen = document.getElementById('visor-img');
-  var doc = document.getElementById('visor-doc');
-  var marco = document.getElementById('visor-frame');
-  var cerrar = document.getElementById('visor-cerrar');
-  if (!visor || !imagen || !cerrar) return;
-
-  var ultimoEnlace = null;   // para devolver el foco al cerrar
-
-  function abrir(enlace) {
-    var destino = enlace.getAttribute('href');
-    var esPdf = /\.pdf$/i.test(destino);
-
-    if (esPdf) {
-      marco.src = destino;
-      doc.hidden = false;
-      imagen.hidden = true;
-    } else {
-      var miniatura = enlace.querySelector('img');
-      imagen.src = destino;
-      imagen.alt = miniatura ? miniatura.alt : '';
-      imagen.hidden = false;
-      doc.hidden = true;
-    }
-
-    visor.hidden = false;
-    document.body.style.overflow = 'hidden';   // bloqueo el scroll de detrás
-    ultimoEnlace = enlace;
-    cerrar.focus();
-  }
-
-  function ocultar() {
-    visor.hidden = true;
-    imagen.src = '';
-    marco.src = 'about:blank';                 // libero el PDF de la memoria
-    document.body.style.overflow = '';
-    if (ultimoEnlace) ultimoEnlace.focus();
-  }
-
-  // Un solo escuchador para todas las imágenes, presentes y futuras
-  document.addEventListener('click', function (evento) {
-    var enlace = evento.target.closest ? evento.target.closest('[data-visor]') : null;
-    if (!enlace) return;
-    evento.preventDefault();
-    abrir(enlace);
-  });
-
-  cerrar.addEventListener('click', ocultar);
-
-  // Pulsar en el fondo cierra; pulsar en la imagen no
-  visor.addEventListener('click', function (evento) {
-    if (evento.target === visor) ocultar();
-  });
-
-  document.addEventListener('keydown', function (evento) {
-    if (evento.key === 'Escape' && !visor.hidden) ocultar();
-  });
-})();
-
-// ---------- 3. Aparición al hacer scroll y barras del panel ----------
-(function () {
-  if (!('IntersectionObserver' in window)) return;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-  document.documentElement.classList.add('js-anim');
-
-  // Barras y números del panel de la cabecera
-  setTimeout(function () {
-    document.querySelectorAll('.track__fill').forEach(function (barra) {
-      barra.classList.add('grown');
-    });
-    document.querySelectorAll('[data-cuenta]').forEach(function (elemento) {
-      var destino = parseInt(elemento.getAttribute('data-cuenta'), 10);
-      var sufijo = elemento.querySelector('small');
-      var textoSufijo = sufijo ? sufijo.outerHTML : '';
-      if (destino === 0) return;                 // nada que contar
-      var inicio = null;
-      var duracion = 1200;
-      function paso(marca) {
-        if (inicio === null) inicio = marca;
-        var avance = Math.min((marca - inicio) / duracion, 1);
-        // Desacelero al final para que no termine de golpe
-        var suave = 1 - Math.pow(1 - avance, 3);
-        elemento.innerHTML = Math.round(destino * suave) + textoSufijo;
-        if (avance < 1) requestAnimationFrame(paso);
-      }
-      elemento.innerHTML = '0' + textoSufijo;
-      requestAnimationFrame(paso);
-    });
-  }, 220);
-
-  var bloques = document.querySelectorAll('[data-anim]');
-  if (!bloques.length) return;
-  var observador = new IntersectionObserver(function (entradas) {
-    entradas.forEach(function (entrada) {
-      if (entrada.isIntersecting) {
-        entrada.target.classList.add('visible');
-        observador.unobserve(entrada.target);
-      }
-    });
-  }, { rootMargin: '0px 0px -8% 0px' });
-  bloques.forEach(function (bloque) { observador.observe(bloque); });
-})();
-
-// ---------- 4. Línea de consola que se escribe sola ----------
-(function () {
-  var destino = document.querySelector('[data-type]');
-  if (!destino) return;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-  var palabras = destino.getAttribute('data-palabras').split(',');
-  var indice = 0;      // palabra actual
-  var letras = 0;      // letras escritas de esa palabra
-  var borrando = false;
-
-  function ciclo() {
-    var palabra = palabras[indice];
-    letras = letras + (borrando ? -1 : 1);
-    destino.textContent = palabra.slice(0, letras);
-
-    var espera = borrando ? 45 : 85;
-    if (!borrando && letras === palabra.length) {
-      espera = 1400;                       // pausa con la palabra completa
-      borrando = true;
-    } else if (borrando && letras === 0) {
-      borrando = false;
-      indice = (indice + 1) % palabras.length;
-      espera = 320;
-    }
-    setTimeout(ciclo, espera);
-  }
-
-  destino.textContent = '';
-  setTimeout(ciclo, 600);
-})();
-
-// ---------- 5. Sección activa en la barra fija ----------
-(function () {
-  var enlaces = Array.prototype.slice.call(document.querySelectorAll('.nav a'));
-  if (!enlaces.length) return;
-
-  // Cada enlace con la sección a la que apunta, en el orden de la página
-  var pares = [];
-  enlaces.forEach(function (enlace) {
-    var seccion = document.getElementById(enlace.getAttribute('href').slice(1));
-    if (seccion) pares.push({ enlace: enlace, seccion: seccion });
-  });
-  if (!pares.length) return;
-
-  var pendiente = false;
-
-  function actualizar() {
-    pendiente = false;
-    var limite = window.scrollY + 140;          // justo debajo de la barra
-    var activo = null;
-
-    pares.forEach(function (par) {
-      if (par.seccion.offsetTop <= limite) activo = par.enlace;
-    });
-
-    // Al llegar al final de la página, la última sección manda aunque sea
-    // demasiado corta para cruzar el límite de arriba
-    var fondo = window.innerHeight + Math.ceil(window.scrollY)
-                >= document.documentElement.scrollHeight - 2;
-    if (fondo) activo = pares[pares.length - 1].enlace;
-
-    enlaces.forEach(function (e) { e.removeAttribute('aria-current'); });
-    if (activo) activo.setAttribute('aria-current', 'true');
-  }
-
-  // Agrupo los avisos de scroll en un solo repintado
-  function alHacerScroll() {
-    if (pendiente) return;
-    pendiente = true;
-    requestAnimationFrame(actualizar);
-  }
-
-  window.addEventListener('scroll', alHacerScroll, { passive: true });
-  window.addEventListener('resize', alHacerScroll);
-  actualizar();
-})();
-</script>
 
 </body>
 </html>
